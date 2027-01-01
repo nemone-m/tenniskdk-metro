@@ -1715,10 +1715,6 @@
     activeMatchTab = 'matches';
     const g = getActiveGroup();
     if (!g) return;
-    if (g.status === 'completed' && !unlockedGroups.has(gid)) {
-      openGroupRank(gid);
-      return;
-    }
     showScreen('screenGroupMatches');
     renderGroupMatches();
   }
