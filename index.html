@@ -659,9 +659,10 @@
         <input id="setupDateInput" class="input" type="date" />
       </div>
       <div>
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; gap:8px;">
           <label class="field-label" for="memberTextarea" style="margin:0;">참여 회원 명단 (랭킹 순서대로 붙여넣기)</label>
-          <button type="button" class="btn-pill-slim" onclick="fillSampleMembers()">샘플 32명</button>
+          <button type="button" class="btn-pill-slim" style="background:var(--navy-soft); border-color:#c7d2fe; color:var(--navy); flex-shrink:0;" onclick="document.getElementById('memberFileInput').click()">📂 엑셀/CSV 불러오기</button>
+          <input type="file" id="memberFileInput" accept=".xlsx,.csv,.txt" class="hidden" onchange="handleMemberFileUpload(event)" />
         </div>
         <textarea id="memberTextarea" class="textarea" placeholder="랭킹 1위부터 순서대로 입력하거나 복사해 붙여넣으세요.&#10;예: 홍길동, 김철수, 이영희, 박민수, 최지훈...&#10;(쉼표, 줄바꿈, 띄어쓰기, '1. 이름' 형식 모두 자동 인식)" oninput="updateMemberPreview()"></textarea>
         <div id="memberPreviewBox" style="margin-top:8px; padding:10px 12px; border-radius:10px; background:var(--navy-soft); font-size:12.5px; color:var(--navy); font-weight:700; line-height:1.5;">
@@ -1189,15 +1190,189 @@
     openSetupForTournament(tid);
   }
 
-  function fillSampleMembers() {
-    const samples = [
-      '김민수','이준호','박성진','최현우','정우성','강동원','조인성','한석규','송강호','유재석',
-      '강호동','신동엽','전현무','김종국','하하','이수근','서장훈','안정환','김성주','장동민',
-      '오경산','남현모','김동삼','유길근','남정규','이시율','김동규','이연찬','최성현','김경민',
-      '김대홍','박영호'
-    ];
-    document.getElementById('memberTextarea').value = samples.join(', ');
-    updateMemberPreview();
+  function extractNamesFromRows(rows) {
+    if (!rows || !rows.length) return [];
+    const headerWords = ['이름', '성명', '회원명', '선수명', '선수', '참가자', 'name', 'player'];
+    const skipWords = ['순위', '랭킹', '번호', '연락처', '전화', '점수', '랭킹점수', '비고', '조', 'no', 'rank', 'score', 'phone', 'note'];
+    let nameCol = -1;
+    let startRow = 0;
+
+    // 1) Look for header row within first 3 rows
+    for (let r = 0; r < Math.min(3, rows.length); r++) {
+      const cells = rows[r].map(c => String(c || '').replace(/\s+/g, '').toLowerCase());
+      const found = cells.findIndex(c => headerWords.some(hw => c === hw || c.includes(hw)));
+      if (found >= 0) {
+        nameCol = found;
+        startRow = r + 1;
+        break;
+      }
+    }
+
+    // 2) Fallback: pick first column with mostly text (not pure numbers)
+    if (nameCol < 0) {
+      const maxCols = Math.max(...rows.slice(0, 10).map(r => r.length));
+      for (let col = 0; col < maxCols; col++) {
+        const vals = rows.slice(0, 15).map(r => String(r[col] || '').trim()).filter(Boolean);
+        const textCount = vals.filter(v => /[가-힣a-zA-Z]/.test(v) && !/^\d+$/.test(v)).length;
+        if (textCount >= Math.max(1, Math.floor(vals.length * 0.5))) {
+          nameCol = col;
+          break;
+        }
+      }
+    }
+    if (nameCol < 0) nameCol = 0;
+
+    const names = [];
+    for (let r = startRow; r < rows.length; r++) {
+      const raw = String((rows[r] && rows[r][nameCol]) || '').trim();
+      if (!raw) continue;
+      const low = raw.replace(/\s+/g, '').toLowerCase();
+      if (headerWords.includes(low) || skipWords.includes(low)) continue;
+      if (/^\d+$/.test(raw)) continue;
+      names.push(raw.replace(/^\d+\s*[.)위:\-]\s*/, '').trim());
+    }
+    return names.filter(Boolean);
+  }
+
+  function parseCsvTextToRows(text) {
+    const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter(l => l.trim());
+    return lines.map(line => {
+      const sep = line.includes('\t') ? '\t' : ',';
+      const cells = [];
+      let cur = '';
+      let inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') { inQ = !inQ; continue; }
+        if (ch === sep && !inQ) { cells.push(cur.trim()); cur = ''; continue; }
+        cur += ch;
+      }
+      cells.push(cur.trim());
+      return cells;
+    });
+  }
+
+  async function unzipXlsxEntries(buffer) {
+    const view = new DataView(buffer);
+    const u8 = new Uint8Array(buffer);
+    const td = new TextDecoder('utf-8');
+    // Find End of Central Directory (EOCD)
+    let eocd = -1;
+    for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--) {
+      if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('유효한 엑셀(.xlsx) 형식이 아닙니다.');
+    const cdCount = view.getUint16(eocd + 10, true);
+    let cdOff = view.getUint32(eocd + 16, true);
+    const files = {};
+    for (let i = 0; i < cdCount; i++) {
+      if (view.getUint32(cdOff, true) !== 0x02014b50) break;
+      const method = view.getUint16(cdOff + 10, true);
+      const compSize = view.getUint32(cdOff + 20, true);
+      const nameLen = view.getUint16(cdOff + 28, true);
+      const extraLen = view.getUint16(cdOff + 30, true);
+      const commentLen = view.getUint16(cdOff + 32, true);
+      const localOff = view.getUint32(cdOff + 42, true);
+      const name = td.decode(u8.subarray(cdOff + 46, cdOff + 46 + nameLen));
+      cdOff += 46 + nameLen + extraLen + commentLen;
+      if (name !== 'xl/sharedStrings.xml' && !/^xl\/worksheets\/sheet\d+\.xml$/.test(name)) continue;
+      const lNameLen = view.getUint16(localOff + 26, true);
+      const lExtraLen = view.getUint16(localOff + 28, true);
+      const dataStart = localOff + 30 + lNameLen + lExtraLen;
+      const slice = u8.subarray(dataStart, dataStart + compSize);
+      if (method === 0) {
+        files[name] = td.decode(slice);
+      } else if (method === 8) {
+        if (typeof DecompressionStream === 'undefined') throw new Error('이 브라우저는 .xlsx 직접 읽기를 지원하지 않습니다. CSV로 저장해 불러와 주세요.');
+        const ds = new DecompressionStream('deflate-raw');
+        const writer = ds.writable.getWriter();
+        writer.write(slice);
+        writer.close();
+        const ab = await new Response(ds.readable).arrayBuffer();
+        files[name] = td.decode(new Uint8Array(ab));
+      }
+    }
+    return files;
+  }
+
+  function colLettersToIndex(ref) {
+    const m = String(ref || '').match(/^([A-Z]+)/i);
+    if (!m) return 0;
+    const s = m[1].toUpperCase();
+    let idx = 0;
+    for (let i = 0; i < s.length; i++) idx = idx * 26 + (s.charCodeAt(i) - 64);
+    return idx - 1;
+  }
+
+  async function parseXlsxFileToRows(file) {
+    const buf = await file.arrayBuffer();
+    const files = await unzipXlsxEntries(buf);
+    const parser = new DOMParser();
+    const shared = [];
+    if (files['xl/sharedStrings.xml']) {
+      const sDoc = parser.parseFromString(files['xl/sharedStrings.xml'], 'application/xml');
+      sDoc.querySelectorAll('si').forEach(si => {
+        const txt = Array.from(si.querySelectorAll('t')).map(t => t.textContent || '').join('');
+        shared.push(txt);
+      });
+    }
+    const sheetKey = Object.keys(files).filter(k => k.startsWith('xl/worksheets/sheet')).sort()[0];
+    if (!sheetKey) throw new Error('엑셀 시트를 찾을 수 없습니다.');
+    const doc = parser.parseFromString(files[sheetKey], 'application/xml');
+    const rows = [];
+    doc.querySelectorAll('sheetData > row').forEach(rowEl => {
+      const row = [];
+      rowEl.querySelectorAll('c').forEach(cEl => {
+        const colIdx = colLettersToIndex(cEl.getAttribute('r'));
+        const type = cEl.getAttribute('t');
+        let val = '';
+        if (type === 's') {
+          const v = cEl.querySelector('v');
+          val = v ? (shared[parseInt(v.textContent, 10)] || '') : '';
+        } else if (type === 'inlineStr') {
+          val = Array.from(cEl.querySelectorAll('t')).map(t => t.textContent || '').join('');
+        } else {
+          const v = cEl.querySelector('v');
+          val = v ? (v.textContent || '') : '';
+        }
+        row[colIdx] = val;
+      });
+      if (row.some(v => String(v || '').trim() !== '')) rows.push(row);
+    });
+    return rows;
+  }
+
+  async function handleMemberFileUpload(ev) {
+    const file = ev.target && ev.target.files && ev.target.files[0];
+    ev.target.value = '';
+    if (!file) return;
+    const lower = file.name.toLowerCase();
+    try {
+      let rows = [];
+      if (lower.endsWith('.xlsx')) {
+        rows = await parseXlsxFileToRows(file);
+      } else if (lower.endsWith('.csv') || lower.endsWith('.txt')) {
+        const buf = await file.arrayBuffer();
+        let text = new TextDecoder('utf-8').decode(buf);
+        if (text.includes('\uFFFD')) {
+          try { text = new TextDecoder('euc-kr').decode(buf); } catch (e) {}
+        }
+        rows = parseCsvTextToRows(text);
+      } else {
+        showToast('.xlsx, .csv, .txt 파일만 불러올 수 있습니다.');
+        return;
+      }
+      const names = extractNamesFromRows(rows);
+      if (!names.length) {
+        showToast('파일에서 회원 이름을 찾지 못했습니다.');
+        return;
+      }
+      document.getElementById('memberTextarea').value = names.join(', ');
+      updateMemberPreview();
+      showToast(`엑셀에서 총 ${names.length}명 명단을 불러왔어요!`);
+    } catch (err) {
+      showToast(err.message || '파일 읽기에 실패했습니다. CSV로 저장하거나 복사해 붙여넣어 주세요.');
+    }
   }
 
   function updateMemberPreview() {
