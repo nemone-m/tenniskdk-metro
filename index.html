@@ -1084,9 +1084,9 @@
       else if (activeNums.length > 0 || doneNums.length > 0) badgeHtml = `<span class="badge badge-playing">경기 진행중</span>`;
       else if (groups.length > 0) badgeHtml = `<span class="badge badge-ready">진행 대기</span>`;
 
-      let statusLine = `전체 ${groups.length}개 조 · 참가 ${totalPlayers}명`;
+      let statusLine = `<div>전체 ${groups.length}개 조</div><div>참가 ${totalPlayers}명</div>`;
       if (groups.length > 0 && doneNums.length === groups.length) {
-        statusLine = `<span style="color:#dc2626; font-weight:800;">전체 ${groups.length}개 조 경기완료</span> · 참가 ${totalPlayers}명`;
+        statusLine = `<div style="color:#dc2626; font-weight:800; white-space:nowrap;">전체 ${groups.length}개 조 경기완료</div><div style="white-space:nowrap;">참가 ${totalPlayers}명</div>`;
       } else if (doneNums.length > 0 || activeNums.length > 0) {
         const lines = [];
         if (doneNums.length > 0) lines.push(`<div style="white-space:nowrap;"><span style="color:#dc2626; font-weight:800;">경기완료</span> ${doneNums.join(', ')}조</div>`);
@@ -1094,31 +1094,31 @@
         statusLine = lines.join('');
       }
 
-      const iconGear = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
-      const iconTrash = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+      const iconGear = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+      const iconTrash = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
 
       const allDone = groups.length > 0 && doneNums.length === groups.length;
-      const topRightHtml = allDone
-        ? `<div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-             <button type="button" class="btn-award" style="padding:4px 9px; font-size:11px; font-weight:800; border-radius:999px; cursor:pointer; white-space:nowrap;" onclick="event.stopPropagation(); openAwardsScreen('${escapeHtml(t.id)}')">🏆 시상명단</button>
+      const rightTopHtml = allDone
+        ? `<div style="display:flex; align-items:center; justify-content:flex-end; gap:4px; flex-wrap:nowrap;">
+             <button type="button" class="btn-award" style="padding:3px 8px; font-size:10.5px; font-weight:800; border-radius:999px; cursor:pointer; white-space:nowrap;" onclick="event.stopPropagation(); openAwardsScreen('${escapeHtml(t.id)}')">🏆 시상명단</button>
              ${badgeHtml}
            </div>`
-        : badgeHtml;
+        : `<div style="display:flex; justify-content:flex-end;">${badgeHtml}</div>`;
       return `
         <div class="item-card" style="gap:8px; padding:12px 13px;">
-          <div class="item-card-top" onclick="openTournament('${escapeHtml(t.id)}')" style="cursor:pointer;">
-            <div class="item-title-wrap" style="display:flex; align-items:baseline; gap:6px; min-width:0;">
-              <span class="item-title" style="flex:0 1 auto; font-size:15px;">${escapeHtml(t.title)}</span>
-              <span style="font-size:11px; color:#94a3b8; font-weight:700; white-space:nowrap; flex-shrink:0;">${escapeHtml(String(t.date || '').replace(/-/g, '.'))}</span>
-            </div>
-            ${topRightHtml}
+          <div onclick="openTournament('${escapeHtml(t.id)}')" style="cursor:pointer; display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding-bottom:7px; border-bottom:1px dashed #e2e8f0;">
+            <span class="item-title" style="font-size:15.5px; white-space:normal; word-break:keep-all;">${escapeHtml(t.title)}</span>
+            <span style="font-size:11.5px; color:#94a3b8; font-weight:700; white-space:nowrap; flex-shrink:0;">${escapeHtml(String(t.date || '').replace(/-/g, '.'))}</span>
           </div>
-          <div class="item-card-bottom" style="padding-top:4px; border-top:none; align-items:center;">
-            <div class="muted" style="font-size:12px; min-width:0; line-height:1.45;">${statusLine}</div>
-            <div class="btn-row">
-              <button type="button" class="btn btn-navy btn-sm" style="padding:7px 13px;" onclick="openTournament('${escapeHtml(t.id)}')">열람</button>
-              <button type="button" class="btn btn-soft btn-sm" style="padding:7px 8px; width:34px; height:32px;" onclick="promptAdminOpenSetup('${escapeHtml(t.id)}')" aria-label="설정" title="설정">${iconGear}</button>
-              <button type="button" class="btn btn-danger-outline btn-sm" style="padding:7px 8px; width:34px; height:32px;" onclick="promptDeleteTournament('${escapeHtml(t.id)}')" aria-label="삭제" title="삭제">${iconTrash}</button>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div class="muted" style="font-size:12px; min-width:0; line-height:1.55;">${statusLine}</div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0;">
+              ${rightTopHtml}
+              <div class="btn-row" style="gap:5px;">
+                <button type="button" class="btn btn-navy btn-sm" style="padding:6px 12px; font-size:12px;" onclick="openTournament('${escapeHtml(t.id)}')">열람</button>
+                <button type="button" class="btn btn-soft btn-sm" style="padding:0; width:30px; height:30px;" onclick="promptAdminOpenSetup('${escapeHtml(t.id)}')" aria-label="설정" title="설정">${iconGear}</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" style="padding:0; width:30px; height:30px;" onclick="promptDeleteTournament('${escapeHtml(t.id)}')" aria-label="삭제" title="삭제">${iconTrash}</button>
+              </div>
             </div>
           </div>
         </div>
