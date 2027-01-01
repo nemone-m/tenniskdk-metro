@@ -587,6 +587,127 @@
       text-align: center;
       box-shadow: 0 8px 24px rgba(0,0,0,0.22);
     }
+
+    /* Progress Bar & 2-Tab Switcher on Group Matches Screen */
+    .match-progress-card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 8px rgba(15,35,71,0.04);
+    }
+    .match-progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .match-progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .match-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--clay) 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .match-tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e6ebf2;
+      padding: 5px;
+      border-radius: 14px;
+    }
+    .match-tab-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .match-tab-btn.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(15,35,71,0.12);
+    }
+    .kdk-matrix-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .kdk-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 340px;
+      background: #fff;
+      font-size: 11.5px;
+    }
+    .kdk-matrix th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 800;
+      padding: 9px 6px;
+      text-align: center;
+      border-bottom: 1.5px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    .kdk-matrix th.sticky-col,
+    .kdk-matrix td.sticky-col {
+      position: sticky;
+      left: 0;
+      background: #fff;
+      z-index: 2;
+    }
+    .kdk-matrix th.sticky-col {
+      background: #f1f5f9;
+      z-index: 3;
+    }
+    .kdk-matrix td {
+      padding: 8px 5px;
+      text-align: center;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .kdk-matrix tr:nth-child(even) td { background: #fcfdff; }
+    .kdk-matrix tr:nth-child(even) td.sticky-col { background: #fcfdff; }
+    .kdk-cell-partner {
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 2px;
+    }
+    .kdk-cell-score {
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+    .kdk-cell-score.win { color: #15803d; }
+    .kdk-cell-score.loss { color: #dc2626; }
+    .kdk-cell-score.draw { color: #475569; }
+    .kdk-cell-score.wait { color: #d97706; }
+    .kdk-cell-rest {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      background: #f1f5f9;
+      padding: 3px 7px;
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body>
@@ -724,7 +845,27 @@
       <span id="matchGroupBadge" class="badge badge-playing">경기 진행중</span>
     </div>
 
+    <div class="match-progress-card">
+      <div class="match-progress-head">
+        <span>📈 조 경기 진행률</span>
+        <span id="matchProgressText" style="color:var(--clay-dark);">0 / 0 경기 (0%)</span>
+      </div>
+      <div class="match-progress-bar">
+        <div id="matchProgressFill" class="match-progress-fill" style="width:0%;"></div>
+      </div>
+    </div>
+
+    <div class="match-tab-bar">
+      <button type="button" id="tabBtnMatches" class="match-tab-btn active" onclick="switchMatchTab('matches')">📋 경기 진행 매치</button>
+      <button type="button" id="tabBtnMatrix" class="match-tab-btn" onclick="switchMatchTab('matrix')">📊 KDK 순번 현황표</button>
+    </div>
+
+    <div id="matchReadonlyNotice" class="hidden" style="background:#f8fafc; border:1px solid #cbd5e1; color:#475569; border-radius:12px; padding:9px 12px; font-size:12px; font-weight:700; text-align:center;">
+      🔒 종료된 경기입니다 (열람 전용) · 누구나 매치 점수와 현황표를 확인할 수 있어요
+    </div>
+
     <div id="matchesList" style="display:flex; flex-direction:column; gap:10px;"></div>
+    <div id="kdkMatrixPanel" class="card hidden" style="padding:14px 12px;"></div>
 
     <div id="matchBottomActions" style="display:flex; flex-direction:column; gap:8px;"></div>
   </section>
@@ -818,6 +959,7 @@
 
   let activeTournamentId = '';
   let activeGroupId = '';
+  let activeMatchTab = 'matches';
   let draftTournament = null;
   let draftGroups = [];
   let unlockedGroups = new Set();
@@ -1570,6 +1712,7 @@
   /* ---- SCREEN 4: GROUP KDK MATCHES ---- */
   function openGroup(gid) {
     activeGroupId = gid;
+    activeMatchTab = 'matches';
     const g = getActiveGroup();
     if (!g) return;
     if (g.status === 'completed' && !unlockedGroups.has(gid)) {
@@ -1578,6 +1721,65 @@
     }
     showScreen('screenGroupMatches');
     renderGroupMatches();
+  }
+
+  function switchMatchTab(tab) {
+    activeMatchTab = (tab === 'matrix') ? 'matrix' : 'matches';
+    renderGroupMatches();
+  }
+
+  function openGroupMatchesView(gid, tab) {
+    activeGroupId = gid;
+    activeMatchTab = (tab === 'matrix') ? 'matrix' : 'matches';
+    showScreen('screenGroupMatches');
+    renderGroupMatches();
+  }
+
+  function renderKdkMatrix(g, pMap) {
+    const players = g.players || [];
+    const matches = g.matches || [];
+    const headCells = matches.map(m => `<th>G${m.no}</th>`).join('');
+    const bodyRows = players.map((p, idx) => {
+      const cells = matches.map(m => {
+        const inT1 = (m.team1 || []).includes(p.id);
+        const inT2 = (m.team2 || []).includes(p.id);
+        if (!inT1 && !inT2) {
+          return `<td style="background:#f8fafc;"><span class="kdk-cell-rest">휴식</span></td>`;
+        }
+        const partnerId = inT1
+          ? (m.team1 || []).find(id => id !== p.id)
+          : (m.team2 || []).find(id => id !== p.id);
+        const partnerName = partnerId ? (pMap[partnerId] || '-') : '-';
+        const hasBoth = m.score1 !== '' && m.score1 != null && m.score2 !== '' && m.score2 != null;
+        if (!hasBoth) {
+          return `<td style="background:#fffbeb;"><div class="kdk-cell-partner">${escapeHtml(partnerName)}</div><div class="kdk-cell-score wait">대기</div></td>`;
+        }
+        const myScore = Number(inT1 ? m.score1 : m.score2);
+        const oppScore = Number(inT1 ? m.score2 : m.score1);
+        const cls = myScore > oppScore ? 'win' : (myScore < oppScore ? 'loss' : 'draw');
+        return `<td><div class="kdk-cell-partner">${escapeHtml(partnerName)}</div><div class="kdk-cell-score ${cls}">${myScore}:${oppScore}</div></td>`;
+      }).join('');
+      return `<tr><td style="font-weight:800; color:#64748b;">${idx + 1}</td><td class="sticky-col" style="text-align:left; padding-left:8px; font-weight:800; color:var(--navy); border-right:1px solid #e2e8f0;">${escapeHtml(p.name)}</td>${cells}</tr>`;
+    }).join('');
+
+    return `
+      <div style="margin-bottom:10px;">
+        <div style="font-size:15px; font-weight:900; color:var(--navy);">선수별 게임 현황표 (KDK)</div>
+        <div style="font-size:12px; color:#64748b; margin-top:2px;">가로는 경기 순번(G1~G${matches.length}), 세로는 배정 선수입니다. 파트너와 <b>내 점수:상대 점수</b>(<span style="color:#15803d; font-weight:800;">승</span> / <span style="color:#dc2626; font-weight:800;">패</span>)가 표시됩니다.</div>
+      </div>
+      <div class="kdk-matrix-wrap">
+        <table class="kdk-matrix">
+          <thead>
+            <tr>
+              <th style="width:36px;">순번</th>
+              <th class="sticky-col" style="text-align:left; padding-left:8px; border-right:1px solid #cbd5e1;">이름</th>
+              ${headCells}
+            </tr>
+          </thead>
+          <tbody>${bodyRows}</tbody>
+        </table>
+      </div>
+    `;
   }
 
   function renderGroupMatches() {
@@ -1591,6 +1793,16 @@
     document.getElementById('matchGroupTitle').textContent = `${g.name} 대진표`;
     document.getElementById('matchGroupMeta').textContent = `${g.players.length}명 · 총 ${g.matches.length}경기 (1인 ${gamesPer}게임)`;
 
+    const totalM = (g.matches || []).length;
+    const doneM = (g.matches || []).filter(m => m.score1 !== '' && m.score1 != null && m.score2 !== '' && m.score2 != null).length;
+    const pct = totalM ? Math.round((doneM / totalM) * 100) : 0;
+    document.getElementById('matchProgressText').textContent = `${doneM} / ${totalM} 경기 (${pct}%)`;
+    document.getElementById('matchProgressFill').style.width = `${pct}%`;
+
+    document.getElementById('tabBtnMatches').classList.toggle('active', activeMatchTab === 'matches');
+    document.getElementById('tabBtnMatrix').classList.toggle('active', activeMatchTab === 'matrix');
+    document.getElementById('matchReadonlyNotice').classList.toggle('hidden', !isLocked);
+
     const badge = document.getElementById('matchGroupBadge');
     if (g.status === 'completed') {
       badge.className = 'badge badge-done';
@@ -1603,40 +1815,51 @@
       badge.textContent = '시작 전';
     }
 
-    document.getElementById('matchesList').innerHTML = (g.matches || []).map((m, idx) => {
-      const s1 = m.score1 === '' || m.score1 == null ? '' : m.score1;
-      const s2 = m.score2 === '' || m.score2 == null ? '' : m.score2;
-      const hasBoth = s1 !== '' && s2 !== '';
-      const t1Win = hasBoth && Number(s1) > Number(s2);
-      const t2Win = hasBoth && Number(s2) > Number(s1);
-      const t1Names = m.team1.map(id => escapeHtml(pMap[id] || '')).join(' · ');
-      const t2Names = m.team2.map(id => escapeHtml(pMap[id] || '')).join(' · ');
-      const allIds = new Set([...m.team1, ...m.team2]);
-      const rest = (g.players || []).filter(p => !allIds.has(p.id)).map(p => escapeHtml(p.name)).join(', ');
+    const matchesListEl = document.getElementById('matchesList');
+    const matrixPanelEl = document.getElementById('kdkMatrixPanel');
+    if (activeMatchTab === 'matrix') {
+      matchesListEl.classList.add('hidden');
+      matrixPanelEl.classList.remove('hidden');
+      matrixPanelEl.innerHTML = renderKdkMatrix(g, pMap);
+    } else {
+      matrixPanelEl.classList.add('hidden');
+      matchesListEl.classList.remove('hidden');
+      matchesListEl.innerHTML = (g.matches || []).map((m, idx) => {
+        const s1 = m.score1 === '' || m.score1 == null ? '' : m.score1;
+        const s2 = m.score2 === '' || m.score2 == null ? '' : m.score2;
+        const hasBoth = s1 !== '' && s2 !== '';
+        const t1Win = hasBoth && Number(s1) > Number(s2);
+        const t2Win = hasBoth && Number(s2) > Number(s1);
+        const t1Names = m.team1.map(id => escapeHtml(pMap[id] || '')).join(' · ');
+        const t2Names = m.team2.map(id => escapeHtml(pMap[id] || '')).join(' · ');
+        const allIds = new Set([...m.team1, ...m.team2]);
+        const rest = (g.players || []).filter(p => !allIds.has(p.id)).map(p => escapeHtml(p.name)).join(', ');
 
-      return `
-        <div class="match-card ${hasBoth ? 'done' : ''}">
-          <div class="match-head">
-            <span>GAME ${m.no}</span>
-            <span>${rest ? `휴식: ${rest}` : '전원 출전'}</span>
-          </div>
-          <div class="match-body">
-            <div class="team-box ${t1Win ? 'win' : ''}">${t1Names}</div>
-            <div class="score-pair">
-              <input class="score-inp" type="number" inputmode="numeric" min="0" max="99" value="${escapeHtml(s1)}" ${isLocked ? 'disabled' : ''} onchange="onScoreChange(${idx}, this.value, null)" />
-              <span class="score-sep">:</span>
-              <input class="score-inp" type="number" inputmode="numeric" min="0" max="99" value="${escapeHtml(s2)}" ${isLocked ? 'disabled' : ''} onchange="onScoreChange(${idx}, null, this.value)" />
+        return `
+          <div class="match-card ${hasBoth ? 'done' : ''}">
+            <div class="match-head">
+              <span>GAME ${m.no}</span>
+              <span>${rest ? `휴식: ${rest}` : '전원 출전'}</span>
             </div>
-            <div class="team-box ${t2Win ? 'win' : ''}">${t2Names}</div>
+            <div class="match-body">
+              <div class="team-box ${t1Win ? 'win' : ''}">${t1Names}</div>
+              <div class="score-pair">
+                <input class="score-inp" type="number" inputmode="numeric" min="0" max="99" value="${escapeHtml(s1)}" ${isLocked ? 'disabled' : ''} onchange="onScoreChange(${idx}, this.value, null)" />
+                <span class="score-sep">:</span>
+                <input class="score-inp" type="number" inputmode="numeric" min="0" max="99" value="${escapeHtml(s2)}" ${isLocked ? 'disabled' : ''} onchange="onScoreChange(${idx}, null, this.value)" />
+              </div>
+              <div class="team-box ${t2Win ? 'win' : ''}">${t2Names}</div>
+            </div>
           </div>
-        </div>
-      `;
-    }).join('');
+        `;
+      }).join('');
+    }
 
     const actions = document.getElementById('matchBottomActions');
     if (g.status === 'completed') {
       actions.innerHTML = `
-        <button type="button" class="btn btn-clay btn-full" onclick="openGroupRank('${escapeHtml(g.id)}')">최종 순위 보기</button>
+        <button type="button" class="btn btn-navy btn-full" onclick="openGroupRank('${escapeHtml(g.id)}')">최종 순위 보기</button>
+        ${isLocked ? `<button type="button" class="btn btn-clay btn-full" onclick="promptAdminUnlockGroup()">🔒 경기 기록 수정하기 (관리자)</button>` : ''}
         <button type="button" class="btn btn-soft btn-full" onclick="lockAndGoGroups()">조별 목록으로 가기</button>
       `;
     } else {
@@ -1853,6 +2076,7 @@
     const actions = document.getElementById('rankBottomActions');
     if (g.status === 'completed') {
       actions.innerHTML = `
+        <button type="button" class="btn btn-soft btn-full" style="border:1.5px solid #cbd5e1; color:var(--navy);" onclick="openGroupMatchesView('${escapeHtml(g.id)}', 'matrix')">📊 경기 기록 · KDK 현황표 보기</button>
         <button type="button" class="btn btn-clay btn-full" onclick="promptAdminUnlockGroup()">🔒 경기 기록 수정하기 (관리자)</button>
         <button type="button" class="btn btn-navy btn-full" onclick="showScreen('screenGroups'); renderGroupsScreen();">조별 목록으로 가기</button>
       `;
