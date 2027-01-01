@@ -1098,6 +1098,12 @@
       const iconTrash = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
 
       const allDone = groups.length > 0 && doneNums.length === groups.length;
+      const topRightHtml = allDone
+        ? `<div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+             <button type="button" class="btn-award" style="padding:4px 9px; font-size:11px; font-weight:800; border-radius:999px; cursor:pointer; white-space:nowrap;" onclick="event.stopPropagation(); openAwardsScreen('${escapeHtml(t.id)}')">🏆 시상명단</button>
+             ${badgeHtml}
+           </div>`
+        : badgeHtml;
       return `
         <div class="item-card" style="gap:8px; padding:12px 13px;">
           <div class="item-card-top" onclick="openTournament('${escapeHtml(t.id)}')" style="cursor:pointer;">
@@ -1105,7 +1111,7 @@
               <span class="item-title" style="flex:0 1 auto; font-size:15px;">${escapeHtml(t.title)}</span>
               <span style="font-size:11px; color:#94a3b8; font-weight:700; white-space:nowrap; flex-shrink:0;">${escapeHtml(String(t.date || '').replace(/-/g, '.'))}</span>
             </div>
-            ${badgeHtml}
+            ${topRightHtml}
           </div>
           <div class="item-card-bottom" style="padding-top:4px; border-top:none; align-items:center;">
             <div class="muted" style="font-size:12px; min-width:0; line-height:1.45;">${statusLine}</div>
@@ -1115,7 +1121,6 @@
               <button type="button" class="btn btn-danger-outline btn-sm" style="padding:7px 8px; width:34px; height:32px;" onclick="promptDeleteTournament('${escapeHtml(t.id)}')" aria-label="삭제" title="삭제">${iconTrash}</button>
             </div>
           </div>
-          ${allDone ? `<button type="button" class="btn btn-award btn-sm btn-full" style="padding:9px 12px; font-size:13px;" onclick="openAwardsScreen('${escapeHtml(t.id)}')">🏆 시상명단 보기 (전 조 입상자)</button>` : ''}
         </div>
       `;
     }).join('');
