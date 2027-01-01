@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2347" />
+  <title>테니스 클럽 월례대회 KDK</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f2347'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23d8f13d'/%3E%3Cpath d='M16 21c9 3 13 10 13 11s-4 9-13 11' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M48 21c-9 3-13 10-13 11s4 9 13 11' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --navy: #0f2347;
+      --navy-mid: #1a3568;
+      --navy-soft: #eef2f9;
+      --clay: #d95f2b;
+      --clay-dark: #b84a1b;
+      --clay-soft: #fff1eb;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --gold: #d97706;
+      --silver: #94a3b8;
+      --ok: #16a34a;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(15, 35, 71, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+    body { min-height: 100dvh; padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #fff;
+      padding: 13px 16px;
+      box-shadow: 0 4px 16px rgba(15, 35, 71, 0.18);
+    }
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: clamp(16px, 4.5vw, 19px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: rgba(255,255,255,0.72);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hdr-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .hdr-btn:active { transform: scale(0.97); }
+
+    /* Container & Cards */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .muted { color: var(--muted); font-size: 12.5px; line-height: 1.45; margin: 0; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-full { width: 100%; }
+    .btn-clay { background: var(--clay); color: #fff; box-shadow: 0 4px 12px rgba(217, 95, 43, 0.25); }
+    .btn-clay:hover { background: var(--clay-dark); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-soft { background: var(--navy-soft); color: var(--navy); border: 1px solid #d5dfef; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--line); }
+    .btn-danger-outline { background: #fff; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; font-weight: 700; }
+    .btn-pill-slim {
+      height: 28px;
+      padding: 0 11px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .btn-pill-slim.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* Inputs */
+    .input, .textarea {
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    .input:focus, .textarea:focus { border-color: var(--clay); box-shadow: 0 0 0 3px rgba(217, 95, 43, 0.14); }
+    .textarea { min-height: 190px; resize: vertical; line-height: 1.55; }
+    .field-label { display: block; font-size: 12.5px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+
+    /* Badges */
+    @keyframes playingInnerShimmer {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      60%, 100% { transform: translateX(240%) skewX(-20deg); }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-playing {
+      position: relative;
+      overflow: hidden;
+      background: #fef08a;
+      color: #713f12;
+      border: 1.5px solid #facc15;
+    }
+    .badge-playing::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0) 100%);
+      animation: playingInnerShimmer 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .badge-done { background: var(--danger-soft); color: var(--danger); border: 1.2px solid #f87171; }
+    .badge-ready { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+    .badge-setup { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    /* List Cards */
+    .item-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .item-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .item-title-wrap { min-width: 0; flex: 1; }
+    .item-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .item-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .btn-row { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* Group Preview Cards (Setup 2B) — 2-column grid */
+    .draft-groups-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .group-setup-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      min-width: 0;
+    }
+    .group-setup-head {
+      background: var(--navy-soft);
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    .group-setup-head strong { color: var(--navy); font-size: 13px; white-space: nowrap; }
+    .group-setup-body { padding: 6px 7px; display: flex; flex-direction: column; gap: 4px; }
+    .member-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 5px 6px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+    }
+    .member-name { font-size: 12.5px; font-weight: 700; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .move-btns { display: flex; gap: 2px; flex-shrink: 0; }
+    .move-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+    }
+    .move-btn:disabled { opacity: 0.25; cursor: default; }
+
+    /* Match Cards */
+    .match-card {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+    }
+    .match-card.done { border-color: #cbd5e1; background: #fcfdff; }
+    .match-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .match-body {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+    .team-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 10px;
+      background: var(--navy-soft);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .team-box.win { background: var(--clay-soft); color: var(--clay-dark); box-shadow: inset 0 0 0 1.5px var(--clay); }
+    .score-pair {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .score-inp {
+      width: 44px;
+      height: 40px;
+      text-align: center;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--navy);
+      background: #fff;
+    }
+    .score-inp:disabled { background: #f1f5f9; color: #475569; }
+    .score-sep { font-weight: 900; color: var(--muted); }
+
+    /* Compact Podium */
+    .podium-card {
+      background: linear-gradient(145deg, var(--navy) 0%, #1c3a70 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 12px 0;
+      overflow: hidden;
+    }
+    .podium-title { text-align: center; font-size: 13px; font-weight: 800; color: rgba(255,255,255,0.85); margin-bottom: 10px; }
+    .podium-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr 1fr;
+      align-items: end;
+      gap: 8px;
+    }
+    .podium-slot { display: flex; flex-direction: column; align-items: center; }
+    .podium-name { font-size: 13px; font-weight: 800; margin-bottom: 3px; text-align: center; }
+    .podium-stat { font-size: 10.5px; color: rgba(255,255,255,0.75); margin-bottom: 5px; }
+    .podium-bar {
+      width: 100%;
+      border-radius: 12px 12px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .podium-1 { height: 54px; background: #fbbf24; color: #451a03; }
+    .podium-2 { height: 42px; background: var(--clay); color: #fff; }
+    .podium-3 { height: 34px; background: #cbd5e1; color: #0f172a; }
+
+    /* Table */
+    .rank-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .rank-table th {
+      text-align: center;
+      padding: 9px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      border-bottom: 1.5px solid var(--line);
+    }
+    .rank-table td {
+      text-align: center;
+      padding: 10px 4px;
+      border-bottom: 1px solid #f1f5f9;
+      font-weight: 700;
+    }
+    .rank-table td.name-cell { text-align: left; padding-left: 8px; font-weight: 800; color: var(--navy); }
+    .rank-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .rb-1 { background: #fbbf24; color: #451a03; }
+    .rb-2 { background: var(--clay); color: #fff; }
+    .rb-3 { background: #cbd5e1; color: #0f172a; }
+    .rb-other { background: #f1f5f9; color: #475569; }
+
+    /* Age Order Input */
+    .age-order-input::placeholder { color: #94a3b8; font-weight: 500; font-size: 12px; }
+
+    /* Sync status */
+    .sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: var(--ok); }
+    .dot.local { background: #f59e0b; }
+
+    /* Footer */
+    .club-footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: #94a3b8;
+      padding: 10px 0 4px;
+      line-height: 1.5;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--navy); }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: rgba(15, 35, 71, 0.94);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 120;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    }
+  </style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand" onclick="goHeaderBrand()" style="cursor:pointer;">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="24" fill="#d8f13d"/>
+          <path d="M12 19c11 4 16 12 16 13s-5 10-16 13" fill="none" stroke="#0f2347" stroke-width="4" stroke-linecap="round"/>
+          <path d="M52 19c-11 4-16 12-16 13s5 10 16 13" fill="none" stroke="#0f2347" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title" id="hdrTitle">테니스 클럽 월례대회</div>
+        <div class="brand-sub" id="hdrSub">랭킹순 조편성 · KDK 경기 진행 &amp; 결과</div>
+      </div>
+    </div>
+    <button type="button" class="hdr-btn" id="hdrRightBtn" onclick="onHeaderRightClick()">새로고침</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- SCREEN 1: 월례대회 목록 -->
+  <section id="screenHome" style="display:flex; flex-direction:column; gap:14px;">
+    <div class="card" style="padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; background:linear-gradient(135deg, #0f2347 0%, #1d3c74 100%); color:#fff; border:none;">
+      <div>
+        <div style="font-size:15px; font-weight:800;">새 월례대회 만들기</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.75); margin-top:2px;">랭킹 명단만 붙여넣으면 조편성까지 자동 완료!</div>
+      </div>
+      <button type="button" class="btn btn-clay btn-sm" style="padding:10px 14px; font-size:13px;" onclick="openCreateTournamentModal()">+ 생성</button>
+    </div>
+
+    <div class="sync-bar">
+      <span id="syncLabel"><span class="dot"></span>서버 동기화 확인 중...</span>
+      <span id="lastSyncText"></span>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2 class="section-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#d95f2b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+          월례대회 진행 및 결과 목록
+        </h2>
+        <span class="muted" id="tournamentCount">0건</span>
+      </div>
+      <div id="tournamentList" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+
+    <div class="club-footer">
+      테니스 클럽 월례대회 KDK 운영 프로그램<br/>
+      5명 기준 자동 조편성(4·5·6명) · 실시간 결과 공유
+    </div>
+  </section>
+
+  <!-- SCREEN 2A: 설정 1단계 (참여 명단 입력) -->
+  <section id="screenSetupMembers" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+    <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="section-head" style="margin-bottom:0;">
+        <h2 class="section-title">1단계 · 대회 설정 및 명단 입력</h2>
+        <span class="badge badge-ready">설정 1/2</span>
+      </div>
+      <div>
+        <label class="field-label" for="setupTitleInput">월례대회 이름</label>
+        <input id="setupTitleInput" class="input" type="text" placeholder="예: 2027년 1월 월례대회" />
+      </div>
+      <div>
+        <label class="field-label" for="setupDateInput">대회 날짜</label>
+        <input id="setupDateInput" class="input" type="date" />
+      </div>
+      <div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+          <label class="field-label" for="memberTextarea" style="margin:0;">참여 회원 명단 (랭킹 순서대로 붙여넣기)</label>
+          <button type="button" class="btn-pill-slim" onclick="fillSampleMembers()">샘플 32명</button>
+        </div>
+        <textarea id="memberTextarea" class="textarea" placeholder="랭킹 1위부터 순서대로 입력하거나 복사해 붙여넣으세요.&#10;예: 홍길동, 김철수, 이영희, 박민수, 최지훈...&#10;(쉼표, 줄바꿈, 띄어쓰기, '1. 이름' 형식 모두 자동 인식)" oninput="updateMemberPreview()"></textarea>
+        <div id="memberPreviewBox" style="margin-top:8px; padding:10px 12px; border-radius:10px; background:var(--navy-soft); font-size:12.5px; color:var(--navy); font-weight:700; line-height:1.5;">
+          명단을 입력하면 예상 조 편성이 여기에 표시됩니다.
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-soft" style="flex:1;" onclick="goHome()">취소</button>
+        <button type="button" class="btn btn-clay" style="flex:2;" onclick="buildDraftGroupsAndNext()">경기 진행 조편성 ›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2B: 설정 2단계 (조편성 결과 확인) -->
+  <section id="screenSetupGroups" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+    <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+      <div class="section-head" style="margin-bottom:0;">
+        <h2 class="section-title">2단계 · 자동 조편성 확인</h2>
+        <span class="badge badge-ready">설정 2/2</span>
+      </div>
+      <p class="muted">랭킹 순서대로 <b>5명 기준</b> 자동 편성되었습니다(4·5·6명 규칙 적용). 조 경계 인원은 ▲/▼ 버튼으로 옆 조와 바로 바꿀 수 있습니다.</p>
+      <div id="draftGroupsContainer" class="draft-groups-grid"></div>
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+        <button type="button" class="btn btn-clay btn-full" onclick="completeTournamentSetup()">설정 완료하기 (목록으로)</button>
+        <button type="button" class="btn btn-outline btn-full" onclick="showScreen('screenSetupMembers')">‹ 명단 다시 입력하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: 조별 목록 (월례대회 진입 화면) -->
+  <section id="screenGroups" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+    <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 15px;">
+      <div style="min-width:0;">
+        <div id="grpScreenTitle" style="font-size:17px; font-weight:800; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">월례대회</div>
+        <div id="grpScreenMeta" class="item-meta">조별 KDK 진행 현황</div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="openEditSetupForActive()">설정</button>
+    </div>
+
+    <div id="groupCardsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+  </section>
+
+  <!-- SCREEN 4: 조별 KDK 대진표 & 점수 입력 -->
+  <section id="screenGroupMatches" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+    <div class="card" style="padding:13px 15px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+      <div style="min-width:0;">
+        <div id="matchGroupTitle" style="font-size:17px; font-weight:800; color:var(--navy);">1조</div>
+        <div id="matchGroupMeta" class="item-meta">5명 · 총 5게임 (1인 4게임)</div>
+      </div>
+      <span id="matchGroupBadge" class="badge badge-playing">경기 진행중</span>
+    </div>
+
+    <div id="matchesList" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+    <div id="matchBottomActions" style="display:flex; flex-direction:column; gap:8px;"></div>
+  </section>
+
+  <!-- SCREEN 5: 조별 최종 순위 -->
+  <section id="screenGroupRank" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+    <div class="card" style="padding:13px 15px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+      <div style="min-width:0;">
+        <div id="rankGroupTitle" style="font-size:17px; font-weight:800; color:var(--navy);">1조 최종 순위</div>
+        <div class="item-meta">승 &gt; 득실차 &gt; 나이순</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:5px; flex-wrap:nowrap; flex-shrink:0;">
+        <button type="button" id="editAgeOrderBtn" class="btn-pill-slim hidden" onclick="reopenAgeOrderPrompt()">나이순 수정</button>
+        <button type="button" class="btn-pill-slim primary" onclick="copyGroupRankText()">카톡 복사</button>
+      </div>
+    </div>
+
+    <!-- 동률자 나이순 입력 카드 -->
+    <div id="ageTieCard" class="card hidden" style="border:2px solid #f59e0b; background:#fffbeb; display:flex; flex-direction:column; gap:10px;">
+      <div>
+        <div style="font-size:15px; font-weight:900; color:#92400e;">동률자 나이순 순위 입력</div>
+        <div style="font-size:12px; color:#78350f; margin-top:3px; line-height:1.45;">승·득실차가 같은 선수가 있습니다. 개인정보 없이 <b>연장자 순서(1, 2, 3…)</b>만 입력해 주세요. (1 = 가장 연장자)</div>
+      </div>
+      <div id="ageTieInputs" style="display:flex; flex-direction:column; gap:8px;"></div>
+      <button type="button" class="btn btn-navy btn-full" onclick="applyAgeOrders()">나이순 적용 및 순위 보기</button>
+      <button type="button" class="btn btn-outline btn-sm btn-full" onclick="skipAgeOrderOnce()">나중에 입력 (공동 순위로 먼저 보기)</button>
+    </div>
+
+    <div id="rankPodiumWrap"></div>
+
+    <div id="rankTableCard" class="card" style="padding:10px 8px;">
+      <table class="rank-table">
+        <thead>
+          <tr>
+            <th style="width:46px;">순위</th>
+            <th style="text-align:left; padding-left:8px;">선수</th>
+            <th>승</th>
+            <th>패</th>
+            <th>무</th>
+            <th>득실</th>
+          </tr>
+        </thead>
+        <tbody id="rankTableBody"></tbody>
+      </table>
+    </div>
+
+    <div id="rankBottomActions" style="display:flex; flex-direction:column; gap:8px;"></div>
+  </section>
+</main>
+
+<!-- Modal Container -->
+<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden"></div>
+
+<script>
+  const API_URL = '/api/tennis';
+  const LOCAL_KEY = 'tennis_kdk_v1_local';
+
+  // Mathematically verified KDK schedules (zero duplicate partners, exact equal games!)
+  const KDK_SCHEDULES = {
+    4: [
+      [[0, 1], [2, 3]],
+      [[0, 2], [1, 3]],
+      [[0, 3], [1, 2]]
+    ],
+    5: [
+      [[0, 1], [2, 3]],
+      [[0, 2], [1, 4]],
+      [[0, 3], [2, 4]],
+      [[0, 4], [1, 3]],
+      [[1, 2], [3, 4]]
+    ],
+    6: [
+      [[0, 1], [2, 3]],
+      [[0, 2], [1, 3]],
+      [[0, 3], [4, 5]],
+      [[0, 4], [1, 5]],
+      [[1, 4], [2, 5]],
+      [[2, 4], [3, 5]]
+    ]
+  };
+
+  let tournaments = [];
+  let serverMode = 'checking'; // 'live' | 'local'
+  let lastUpdated = '';
+  let currentScreen = 'screenHome';
+
+  let activeTournamentId = '';
+  let activeGroupId = '';
+  let draftTournament = null;
+  let draftGroups = [];
+  let unlockedGroups = new Set();
+  let cachedAdminPin = '';
+  let skipAgePromptKey = '';
+
+  function uid(prefix) {
+    return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function todayStr() {
+    const d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function defaultMonthTitle() {
+    const d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return `${d.getUTCFullYear()}년 ${d.getUTCMonth() + 1}월 월례대회`;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+  }
+
+  function openModal(html) {
+    document.getElementById('modalBox').innerHTML = html;
+    document.getElementById('modalBackdrop').classList.remove('hidden');
+  }
+  function closeModal() {
+    document.getElementById('modalBackdrop').classList.add('hidden');
+  }
+
+  function saveLocal() {
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(tournaments)); } catch (e) {}
+  }
+  function loadLocal() {
+    try {
+      const raw = localStorage.getItem(LOCAL_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+
+  async function apiCall(payload, method = 'POST') {
+    const opts = { method, headers: { 'Content-Type': 'application/json' } };
+    if (method !== 'GET') opts.body = JSON.stringify(payload);
+    const resp = await fetch(API_URL, opts);
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      const err = new Error(data.message || '요청 실패');
+      err.status = resp.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  function updateSyncUi() {
+    const el = document.getElementById('syncLabel');
+    const ts = document.getElementById('lastSyncText');
+    if (serverMode === 'live') {
+      el.innerHTML = '<span class="dot"></span>실시간 공용 DB 연결됨';
+    } else {
+      el.innerHTML = '<span class="dot local"></span>오프라인/로컬 미리보기 모드';
+    }
+    ts.textContent = lastUpdated ? lastUpdated.slice(5, 16) : '';
+  }
+
+  async function loadFromServer(showDoneToast = false) {
+    try {
+      const data = await apiCall(null, 'GET');
+      if (data && data.ok && Array.isArray(data.tournaments)) {
+        serverMode = 'live';
+        tournaments = data.tournaments;
+        lastUpdated = data.last_updated || '';
+        saveLocal();
+      } else {
+        throw new Error('bad response');
+      }
+    } catch (e) {
+      serverMode = 'local';
+      tournaments = loadLocal();
+    }
+    updateSyncUi();
+    if (currentScreen === 'screenHome') renderHome();
+    else if (currentScreen === 'screenGroups') renderGroupsScreen();
+    else if (currentScreen === 'screenGroupMatches') renderGroupMatches();
+    else if (currentScreen === 'screenGroupRank') renderGroupRank();
+    if (showDoneToast) showToast(serverMode === 'live' ? '최신 기록을 불러왔어요!' : '로컬 데이터를 새로고침했어요.');
+  }
+
+  // Exact grouping rule:
+  // Base 5 players/group. Last group 4 -> [...,4]; 6 -> [...,6]; 7 -> split warning;
+  // Remainder 2 (e.g. 12,17,22,27,32) -> last 2 groups are 6;
+  // Remainder 3: 8 -> [4,4], 13 -> [5,4,4], 18+ -> last 3 groups are 6 (앞 앞조까지 6명!)
+  function computeGroupSizes(total) {
+    if (total < 4) return null;
+    if (total === 4) return [4];
+    if (total === 5) return [5];
+    if (total === 6) return [6];
+    if (total === 7) return null; // 4~6명 규칙상 7명은 분할 불가
+    if (total === 8) return [4, 4];
+    if (total === 13) return [5, 4, 4];
+
+    const q = Math.floor(total / 5);
+    const r = total % 5;
+    if (r === 0) return Array(q).fill(5);
+    if (r === 4) return [...Array(q).fill(5), 4];
+    if (r === 1) return [...Array(q - 1).fill(5), 6];
+    if (r === 2) return [...Array(q - 2).fill(5), 6, 6];
+    if (r === 3) return [...Array(q - 3).fill(5), 6, 6, 6];
+    return null;
+  }
+
+  function parseMemberNames(raw) {
+    if (!raw) return [];
+    // Split by newlines, commas, slashes, tabs, semicolons
+    const chunks = raw
+      .replace(/\r/g, '\n')
+      .split(/[\n,;/\t]+/)
+      .map(s => s.trim())
+      .filter(Boolean);
+    const names = [];
+    for (const chunk of chunks) {
+      // Remove leading numbering like "1.", "1)", "1위 "
+      const cleaned = chunk.replace(/^\d+\s*[.)위:\-]\s*/, '').trim();
+      if (!cleaned) continue;
+      // If user pasted space-separated Korean names on one line without commas
+      if (!chunk.includes('.') && cleaned.split(/\s+/).length >= 3) {
+        cleaned.split(/\s+/).forEach(p => { if (p.trim()) names.push(p.trim()); });
+      } else {
+        names.push(cleaned);
+      }
+    }
+    return names;
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function buildMatchesForGroup(players) {
+    const pattern = KDK_SCHEDULES[players.length] || KDK_SCHEDULES[5];
+    const shuffledPlayers = shuffleArray(players);
+    const shuffledPattern = shuffleArray(pattern);
+    return shuffledPattern.map((pair, idx) => ({
+      no: idx + 1,
+      team1: [shuffledPlayers[pair[0][0]].id, shuffledPlayers[pair[0][1]].id],
+      team2: [shuffledPlayers[pair[1][0]].id, shuffledPlayers[pair[1][1]].id],
+      score1: '',
+      score2: ''
+    }));
+  }
+
+  function showScreen(id) {
+    ['screenHome', 'screenSetupMembers', 'screenSetupGroups', 'screenGroups', 'screenGroupMatches', 'screenGroupRank'].forEach(s => {
+      document.getElementById(s).classList.toggle('hidden', s !== id);
+    });
+    currentScreen = id;
+    const rightBtn = document.getElementById('hdrRightBtn');
+    const hdrTitle = document.getElementById('hdrTitle');
+    const hdrSub = document.getElementById('hdrSub');
+    if (id === 'screenHome') {
+      hdrTitle.textContent = '테니스 클럽 월례대회';
+      hdrSub.textContent = '랭킹순 조편성 · KDK 경기 진행 & 결과';
+      rightBtn.textContent = '↻ 새로고침';
+    } else if (id === 'screenSetupMembers' || id === 'screenSetupGroups') {
+      hdrTitle.textContent = '월례대회 설정';
+      hdrSub.textContent = '참여 명단 입력 · 자동 조편성';
+      rightBtn.textContent = '목록으로';
+    } else if (id === 'screenGroups') {
+      const t = getActiveTournament();
+      hdrTitle.textContent = t ? t.title : '조별 목록';
+      hdrSub.textContent = '조를 선택하면 KDK 대진표로 이동합니다';
+      rightBtn.textContent = '‹ 목록';
+    } else if (id === 'screenGroupMatches') {
+      const g = getActiveGroup();
+      hdrTitle.textContent = g ? `${g.name} KDK 대진표` : '대진표';
+      hdrSub.textContent = '점수 입력 시 자동 저장됩니다';
+      rightBtn.textContent = '‹ 조별';
+    } else if (id === 'screenGroupRank') {
+      const g = getActiveGroup();
+      hdrTitle.textContent = g ? `${g.name} 최종 순위` : '순위 결과';
+      hdrSub.textContent = '승 > 득실차 > 나이순';
+      rightBtn.textContent = '‹ 조별';
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function goHeaderBrand() { goHome(); }
+  function goHome() {
+    activeGroupId = '';
+    showScreen('screenHome');
+    renderHome();
+  }
+  function onHeaderRightClick() {
+    if (currentScreen === 'screenHome') {
+      loadFromServer(true);
+    } else if (currentScreen === 'screenGroupMatches' || currentScreen === 'screenGroupRank') {
+      showScreen('screenGroups');
+      renderGroupsScreen();
+    } else {
+      goHome();
+    }
+  }
+
+  function getActiveTournament() {
+    return tournaments.find(t => t && t.id === activeTournamentId) || null;
+  }
+  function getActiveGroup() {
+    const t = getActiveTournament();
+    if (!t || !Array.isArray(t.groups)) return null;
+    return t.groups.find(g => g && g.id === activeGroupId) || null;
+  }
+
+  /* ---- SCREEN 1: HOME ---- */
+  function renderHome() {
+    document.getElementById('tournamentCount').textContent = `${tournaments.length}건`;
+    const listEl = document.getElementById('tournamentList');
+    if (!tournaments.length) {
+      listEl.innerHTML = `<div style="text-align:center; padding:26px 12px; color:#94a3b8; font-size:13.5px;">아직 등록된 월례대회가 없습니다.<br/>위 <b>+ 생성</b> 버튼을 눌러 첫 월례대회를 만들어 보세요!</div>`;
+      return;
+    }
+    listEl.innerHTML = tournaments.map(t => {
+      const groups = Array.isArray(t.groups) ? t.groups : [];
+      const totalPlayers = groups.reduce((acc, g) => acc + ((g.players && g.players.length) || 0), 0);
+      const doneNums = [];
+      const activeNums = [];
+      groups.forEach((g, idx) => {
+        const num = String(g.name || `${idx + 1}조`).replace(/조$/, '');
+        if (g.status === 'completed') doneNums.push(num);
+        else if (g.status === 'in_progress' || (g.matches || []).some(m => m.score1 !== '' || m.score2 !== '')) activeNums.push(num);
+      });
+
+      let badgeHtml = `<span class="badge badge-setup">설정 필요</span>`;
+      if (groups.length > 0 && doneNums.length === groups.length) badgeHtml = `<span class="badge badge-done">경기완료</span>`;
+      else if (activeNums.length > 0 || doneNums.length > 0) badgeHtml = `<span class="badge badge-playing">경기 진행중</span>`;
+      else if (groups.length > 0) badgeHtml = `<span class="badge badge-ready">진행 대기</span>`;
+
+      let statusLine = `전체 ${groups.length}개 조 · 참가 ${totalPlayers}명`;
+      if (groups.length > 0 && doneNums.length === groups.length) {
+        statusLine = `전체 ${groups.length}개 조 경기완료 · 참가 ${totalPlayers}명`;
+      } else if (doneNums.length > 0 || activeNums.length > 0) {
+        const parts = [];
+        if (doneNums.length > 0) parts.push(`경기완료 ${doneNums.join(', ')}조`);
+        if (activeNums.length > 0) parts.push(`<span style="color:#b45309; font-weight:800;">경기 진행 ${activeNums.join(', ')}조</span>`);
+        statusLine = parts.join(' / ');
+      }
+
+      return `
+        <div class="item-card" style="gap:7px; padding:12px 13px;">
+          <div class="item-card-top" onclick="openTournament('${escapeHtml(t.id)}')" style="cursor:pointer;">
+            <div class="item-title-wrap" style="display:flex; align-items:baseline; gap:7px; min-width:0;">
+              <span class="item-title" style="flex:0 1 auto;">${escapeHtml(t.title)}</span>
+              <span style="font-size:11.5px; color:#94a3b8; font-weight:700; white-space:nowrap; flex-shrink:0;">${escapeHtml(String(t.date || '').replace(/-/g, '.'))}</span>
+            </div>
+            ${badgeHtml}
+          </div>
+          <div class="item-card-bottom" style="padding-top:6px; border-top:none;">
+            <span class="muted" style="font-size:12px; min-width:0; line-height:1.35;">${statusLine}</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-soft btn-sm" onclick="promptAdminOpenSetup('${escapeHtml(t.id)}')">설정</button>
+              <button type="button" class="btn btn-navy btn-sm" onclick="openTournament('${escapeHtml(t.id)}')">열람</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" onclick="promptDeleteTournament('${escapeHtml(t.id)}')" aria-label="삭제">삭제</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openCreateTournamentModal() {
+    draftTournament = {
+      id: uid('tr'),
+      title: defaultMonthTitle(),
+      date: todayStr(),
+      rawMemberText: '',
+      groups: []
+    };
+    document.getElementById('setupTitleInput').value = draftTournament.title;
+    document.getElementById('setupDateInput').value = draftTournament.date;
+    document.getElementById('memberTextarea').value = '';
+    updateMemberPreview();
+    showScreen('screenSetupMembers');
+  }
+
+  function openSetupForTournament(tid) {
+    const t = tournaments.find(x => x && x.id === tid);
+    if (!t) return;
+    draftTournament = JSON.parse(JSON.stringify(t));
+    document.getElementById('setupTitleInput').value = draftTournament.title || '';
+    document.getElementById('setupDateInput').value = draftTournament.date || todayStr();
+    const reconstructed = draftTournament.rawMemberText || (draftTournament.groups || []).flatMap(g => (g.players || []).map(p => p.name)).join(', ');
+    document.getElementById('memberTextarea').value = reconstructed;
+    updateMemberPreview();
+    showScreen('screenSetupMembers');
+  }
+
+  function openEditSetupForActive() {
+    if (!activeTournamentId) return;
+    promptAdminOpenSetup(activeTournamentId);
+  }
+
+  function promptAdminOpenSetup(tid) {
+    openModal(`
+      <h3 class="modal-title">대회 설정 (관리자 확인)</h3>
+      <p class="muted">월례대회 설정을 변경하려면 관리자 비밀번호를 입력해 주세요.</p>
+      <input id="setupPinInput" class="input" type="password" inputmode="numeric" placeholder="비밀번호 입력" />
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">취소</button>
+        <button type="button" class="btn btn-clay btn-sm" onclick="confirmOpenSetupPin('${escapeHtml(tid)}')">확인</button>
+      </div>
+    `);
+  }
+
+  async function confirmOpenSetupPin(tid) {
+    const pin = String(document.getElementById('setupPinInput').value || '').trim();
+    if (!pin) { showToast('비밀번호를 입력해 주세요.'); return; }
+    if (serverMode === 'live') {
+      try {
+        await apiCall({ action: 'verify_pin', pin });
+      } catch (e) {
+        showToast('비밀번호가 일치하지 않습니다.');
+        return;
+      }
+    } else if (pin !== '4321') {
+      showToast('비밀번호가 일치하지 않습니다.');
+      return;
+    }
+    cachedAdminPin = pin;
+    closeModal();
+    openSetupForTournament(tid);
+  }
+
+  function fillSampleMembers() {
+    const samples = [
+      '김민수','이준호','박성진','최현우','정우성','강동원','조인성','한석규','송강호','유재석',
+      '강호동','신동엽','전현무','김종국','하하','이수근','서장훈','안정환','김성주','장동민',
+      '오경산','남현모','김동삼','유길근','남정규','이시율','김동규','이연찬','최성현','김경민',
+      '김대홍','박영호'
+    ];
+    document.getElementById('memberTextarea').value = samples.join(', ');
+    updateMemberPreview();
+  }
+
+  function updateMemberPreview() {
+    const names = parseMemberNames(document.getElementById('memberTextarea').value);
+    const box = document.getElementById('memberPreviewBox');
+    if (names.length === 0) {
+      box.style.background = 'var(--navy-soft)';
+      box.style.color = 'var(--navy)';
+      box.textContent = '명단을 입력하면 예상 조 편성이 여기에 표시됩니다.';
+      return;
+    }
+    const sizes = computeGroupSizes(names.length);
+    if (!sizes) {
+      box.style.background = '#fef2f2';
+      box.style.color = '#991b1b';
+      box.textContent = names.length === 7
+        ? '총 7명 감지됨 · KDK 최소 4명/최대 6명 규칙상 7명은 조 편성이 어렵습니다. (6명 또는 8명 이상 권장)'
+        : `총 ${names.length}명 감지됨 · 최소 4명 이상 입력해 주세요.`;
+      return;
+    }
+    box.style.background = 'var(--navy-soft)';
+    box.style.color = 'var(--navy)';
+    const label = sizes.map((sz, i) => `${i + 1}조 ${sz}명`).join(' · ');
+    box.innerHTML = `총 <b>${names.length}명</b> 감지 · <b>${sizes.length}개 조</b> 자동 편성 예정<br/><span style="color:var(--clay);">${label}</span>`;
+  }
+
+  function buildDraftGroupsAndNext() {
+    const title = document.getElementById('setupTitleInput').value.trim();
+    const date = document.getElementById('setupDateInput').value || todayStr();
+    const rawText = document.getElementById('memberTextarea').value;
+    const names = parseMemberNames(rawText);
+    const sizes = computeGroupSizes(names.length);
+    if (!title) { showToast('대회 이름을 입력해 주세요.'); return; }
+    if (!sizes) {
+      showToast(names.length === 7 ? '7명은 4·5·6명 규칙으로 나눌 수 없습니다. 6명이나 8명 이상으로 조정해 주세요.' : '최소 4명 이상의 회원 명단을 입력해 주세요.');
+      return;
+    }
+    draftTournament.title = title;
+    draftTournament.date = date;
+    draftTournament.rawMemberText = rawText;
+
+    let cursor = 0;
+    draftGroups = sizes.map((sz, idx) => {
+      const slice = names.slice(cursor, cursor + sz);
+      cursor += sz;
+      const players = slice.map((name, pIdx) => ({
+        id: `p_${idx + 1}_${pIdx + 1}`,
+        name,
+        seed: cursor - sz + pIdx + 1
+      }));
+      return {
+        id: `g_${idx + 1}`,
+        name: `${idx + 1}조`,
+        players,
+        status: 'ready',
+        matches: buildMatchesForGroup(players)
+      };
+    });
+    renderDraftGroups();
+    showScreen('screenSetupGroups');
+  }
+
+  function renderDraftGroups() {
+    const box = document.getElementById('draftGroupsContainer');
+    box.innerHTML = draftGroups.map((g, gi) => `
+      <div class="group-setup-card">
+        <div class="group-setup-head">
+          <strong>${escapeHtml(g.name)} (${g.players.length}명)</strong>
+          <span class="muted" style="font-size:10.5px;">${g.matches.length}경기</span>
+        </div>
+        <div class="group-setup-body">
+          ${g.players.map((p, pi) => {
+            const canMoveUp = gi > 0 && pi === 0 && draftGroups[gi - 1].players.length < 6 && g.players.length > 4;
+            const canMoveDown = gi < draftGroups.length - 1 && pi === g.players.length - 1 && draftGroups[gi + 1].players.length < 6 && g.players.length > 4;
+            return `
+              <div class="member-row">
+                <span class="member-name">${escapeHtml(p.name)}</span>
+                <div class="move-btns">
+                  <button type="button" class="move-btn" ${canMoveUp ? '' : 'disabled'} onclick="movePlayerBetweenGroups(${gi}, ${pi}, -1)" title="윗 조로 이동">▲</button>
+                  <button type="button" class="move-btn" ${canMoveDown ? '' : 'disabled'} onclick="movePlayerBetweenGroups(${gi}, ${pi}, 1)" title="아래 조로 이동">▼</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function movePlayerBetweenGroups(gi, pi, dir) {
+    const targetIdx = gi + dir;
+    if (targetIdx < 0 || targetIdx >= draftGroups.length) return;
+    const src = draftGroups[gi];
+    const dst = draftGroups[targetIdx];
+    if (src.players.length <= 4 || dst.players.length >= 6) return;
+    const [player] = src.players.splice(pi, 1);
+    if (dir < 0) dst.players.push(player);
+    else dst.players.unshift(player);
+    // Rebuild matches cleanly for both affected groups
+    src.matches = buildMatchesForGroup(src.players);
+    dst.matches = buildMatchesForGroup(dst.players);
+    renderDraftGroups();
+  }
+
+  async function completeTournamentSetup() {
+    draftTournament.groups = draftGroups;
+    draftTournament.updatedAt = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().replace('T', ' ').slice(0, 19);
+
+    if (serverMode === 'live') {
+      try {
+        const res = await apiCall({ action: 'upsert_tournament', tournament: draftTournament });
+        tournaments = res.tournaments || tournaments;
+        lastUpdated = res.last_updated || lastUpdated;
+        saveLocal();
+      } catch (e) {
+        showToast(e.message || '서버 저장에 실패했습니다.');
+        return;
+      }
+    } else {
+      const idx = tournaments.findIndex(t => t && t.id === draftTournament.id);
+      if (idx >= 0) tournaments[idx] = draftTournament;
+      else tournaments.unshift(draftTournament);
+      saveLocal();
+    }
+    showToast('월례대회 설정이 완료되었습니다!');
+    goHome();
+  }
+
+  /* ---- SCREEN 3: GROUPS LIST ---- */
+  function openTournament(tid) {
+    const t = tournaments.find(x => x && x.id === tid);
+    if (!t) return;
+    if (!t.groups || t.groups.length === 0) {
+      openSetupForTournament(tid);
+      return;
+    }
+    activeTournamentId = tid;
+    activeGroupId = '';
+    showScreen('screenGroups');
+    renderGroupsScreen();
+  }
+
+  function renderGroupsScreen() {
+    const t = getActiveTournament();
+    if (!t) { goHome(); return; }
+    const totalPlayers = (t.groups || []).reduce((acc, g) => acc + ((g.players && g.players.length) || 0), 0);
+    document.getElementById('grpScreenTitle').textContent = t.title;
+    document.getElementById('grpScreenMeta').textContent = `${t.date || ''} · ${t.groups.length}개 조 · 총 ${totalPlayers}명`;
+
+    const el = document.getElementById('groupCardsList');
+    el.innerHTML = (t.groups || []).map(g => {
+      const totalM = (g.matches || []).length;
+      const doneM = (g.matches || []).filter(m => m.score1 !== '' && m.score2 !== '').length;
+      let badge = `<span class="badge badge-ready">시작 전</span>`;
+      if (g.status === 'completed') badge = `<span class="badge badge-done">경기완료</span>`;
+      else if (g.status === 'in_progress' || doneM > 0) badge = `<span class="badge badge-playing">경기 진행중</span>`;
+
+      const namesPreview = (g.players || []).map(p => p.name).join(' · ');
+      return `
+        <div class="item-card" onclick="openGroup('${escapeHtml(g.id)}')" style="cursor:pointer;">
+          <div class="item-card-top">
+            <div class="item-title-wrap">
+              <div class="item-title">${escapeHtml(g.name)} <span style="font-size:12.5px; font-weight:700; color:var(--muted);">· ${g.players.length}명 · ${totalM}게임</span></div>
+              <div class="item-meta" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(namesPreview)}</div>
+            </div>
+            ${badge}
+          </div>
+          <div class="item-card-bottom">
+            <span class="muted" style="font-size:12px;">진행 <b>${doneM}</b> / ${totalM} 경기</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-navy btn-sm" onclick="event.stopPropagation(); openGroup('${escapeHtml(g.id)}')">열람</button>
+              ${g.status === 'completed' ? `<button type="button" class="btn btn-clay btn-sm" onclick="event.stopPropagation(); openGroupRank('${escapeHtml(g.id)}')">순위</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* ---- SCREEN 4: GROUP KDK MATCHES ---- */
+  function openGroup(gid) {
+    activeGroupId = gid;
+    const g = getActiveGroup();
+    if (!g) return;
+    if (g.status === 'completed' && !unlockedGroups.has(gid)) {
+      openGroupRank(gid);
+      return;
+    }
+    showScreen('screenGroupMatches');
+    renderGroupMatches();
+  }
+
+  function renderGroupMatches() {
+    const g = getActiveGroup();
+    if (!g) return;
+    const pMap = {};
+    (g.players || []).forEach(p => { pMap[p.id] = p.name; });
+    const gamesPer = g.players.length === 4 ? 3 : 4;
+    const isLocked = g.status === 'completed' && !unlockedGroups.has(g.id);
+
+    document.getElementById('matchGroupTitle').textContent = `${g.name} 대진표`;
+    document.getElementById('matchGroupMeta').textContent = `${g.players.length}명 · 총 ${g.matches.length}경기 (1인 ${gamesPer}게임)`;
+
+    const badge = document.getElementById('matchGroupBadge');
+    if (g.status === 'completed') {
+      badge.className = 'badge badge-done';
+      badge.textContent = isLocked ? '경기종료' : '관리자 수정중';
+    } else if (g.status === 'in_progress') {
+      badge.className = 'badge badge-playing';
+      badge.textContent = '경기 진행중';
+    } else {
+      badge.className = 'badge badge-ready';
+      badge.textContent = '시작 전';
+    }
+
+    document.getElementById('matchesList').innerHTML = (g.matches || []).map((m, idx) => {
+      const s1 = m.score1 === '' || m.score1 == null ? '' : m.score1;
+      const s2 = m.score2 === '' || m.score2 == null ? '' : m.score2;
+      const hasBoth = s1 !== '' && s2 !== '';
+      const t1Win = hasBoth && Number(s1) > Number(s2);
+      const t2Win = hasBoth && Number(s2) > Number(s1);
+      const t1Names = m.team1.map(id => escapeHtml(pMap[id] || '')).join(' · ');
+      const t2Names = m.team2.map(id => escapeHtml(pMap[id] || '')).join(' · ');
+      const allIds = new Set([...m.team1, ...m.team2]);
+      const rest = (g.players || []).filter(p => !allIds.has(p.id)).map(p => escapeHtml(p.name)).join(', ');
+
+      return `
+        <div class="match-card ${hasBoth ? 'done' : ''}">
+          <div class="match-head">
+            <span>GAME ${m.no}</span>
+            <span>${rest ? `휴식: ${rest}` : '전원 출전'}</span>
+          </div>
+          <div class="match-body">
+            <div class="team-box ${t1Win ? 'win' : ''}">${t1Names}</div>
+            <div class="score-pair">
+              <input class="score-inp" type="number" inputmode="numeric" min="0" max="99" value="${escapeHtml(s1)}" ${isLocked ? 'disabled' : ''} onchange="onScoreChange(${idx}, this.value, null)" />
+              <span class="score-sep">:</span>
+              <input class="score-inp" type="number" inputmode="numeric" min="0" max="99" value="${escapeHtml(s2)}" ${isLocked ? 'disabled' : ''} onchange="onScoreChange(${idx}, null, this.value)" />
+            </div>
+            <div class="team-box ${t2Win ? 'win' : ''}">${t2Names}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const actions = document.getElementById('matchBottomActions');
+    if (g.status === 'completed') {
+      actions.innerHTML = `
+        <button type="button" class="btn btn-clay btn-full" onclick="openGroupRank('${escapeHtml(g.id)}')">최종 순위 보기</button>
+        <button type="button" class="btn btn-soft btn-full" onclick="lockAndGoGroups()">조별 목록으로 가기</button>
+      `;
+    } else {
+      actions.innerHTML = `
+        <button type="button" class="btn btn-clay btn-full" onclick="finishActiveGroup()">경기 종료 및 최종 순위 보기</button>
+        <button type="button" class="btn btn-soft btn-full" onclick="saveAndGoGroups()">기록 임시 저장 후 조별 목록으로</button>
+      `;
+    }
+  }
+
+  async function onScoreChange(matchIndex, newS1, newS2) {
+    const t = getActiveTournament();
+    const g = getActiveGroup();
+    if (!t || !g) return;
+    const m = g.matches[matchIndex];
+    if (!m) return;
+    if (newS1 !== null) m.score1 = newS1 === '' ? '' : Math.max(0, parseInt(newS1, 10) || 0);
+    if (newS2 !== null) m.score2 = newS2 === '' ? '' : Math.max(0, parseInt(newS2, 10) || 0);
+    if (g.status !== 'completed') {
+      g.status = g.matches.some(x => x.score1 !== '' || x.score2 !== '') ? 'in_progress' : 'ready';
+    }
+    saveLocal();
+    renderGroupMatches();
+
+    if (serverMode === 'live') {
+      try {
+        const res = await apiCall({
+          action: 'save_group_score',
+          tournamentId: t.id,
+          groupId: g.id,
+          matchIndex,
+          score1: m.score1,
+          score2: m.score2,
+          pin: cachedAdminPin
+        });
+        if (res.tournaments) tournaments = res.tournaments;
+        lastUpdated = res.last_updated || lastUpdated;
+        saveLocal();
+      } catch (e) {
+        showToast(e.message || '점수 저장 실패');
+      }
+    }
+  }
+
+  function saveAndGoGroups() {
+    showToast('임시 저장되었습니다.');
+    showScreen('screenGroups');
+    renderGroupsScreen();
+  }
+  function lockAndGoGroups() {
+    unlockedGroups.delete(activeGroupId);
+    showScreen('screenGroups');
+    renderGroupsScreen();
+  }
+
+  async function finishActiveGroup() {
+    const t = getActiveTournament();
+    const g = getActiveGroup();
+    if (!t || !g) return;
+    const unfinished = g.matches.filter(m => m.score1 === '' || m.score2 === '').length;
+    if (unfinished > 0) {
+      openModal(`
+        <h3 class="modal-title">아직 미입력 경기가 있습니다</h3>
+        <p class="muted">남은 경기 <b>${unfinished}건</b>이 있습니다. 그래도 경기를 종료하고 최종 순위를 볼까요?</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">계속 입력</button>
+          <button type="button" class="btn btn-clay btn-sm" onclick="closeModal(); confirmFinishGroup();">종료하기</button>
+        </div>
+      `);
+      return;
+    }
+    await confirmFinishGroup();
+  }
+
+  async function confirmFinishGroup() {
+    const t = getActiveTournament();
+    const g = getActiveGroup();
+    if (!t || !g) return;
+    g.status = 'completed';
+    unlockedGroups.delete(g.id);
+    saveLocal();
+    if (serverMode === 'live') {
+      try {
+        const res = await apiCall({ action: 'finish_group', tournamentId: t.id, groupId: g.id });
+        if (res.tournaments) tournaments = res.tournaments;
+        lastUpdated = res.last_updated || lastUpdated;
+        saveLocal();
+      } catch (e) {
+        showToast(e.message || '종료 처리 실패');
+      }
+    }
+    showToast(`${g.name} 경기가 종료되었습니다!`);
+    openGroupRank(g.id);
+  }
+
+  /* ---- SCREEN 5: GROUP RANKING ---- */
+  function openGroupRank(gid) {
+    activeGroupId = gid;
+    showScreen('screenGroupRank');
+    renderGroupRank(false);
+  }
+
+  function calcGroupStats(g) {
+    const map = {};
+    (g.players || []).forEach(p => {
+      const ao = parseInt(p.ageOrder, 10);
+      map[p.id] = { id: p.id, name: p.name, wins: 0, losses: 0, draws: 0, pf: 0, pa: 0, diff: 0, ageOrder: (Number.isFinite(ao) && ao >= 1) ? ao : 0 };
+    });
+    (g.matches || []).forEach(m => {
+      if (m.score1 === '' || m.score2 === '' || m.score1 == null || m.score2 == null) return;
+      const s1 = Number(m.score1), s2 = Number(m.score2);
+      m.team1.forEach(id => {
+        if (!map[id]) return;
+        map[id].pf += s1; map[id].pa += s2;
+        if (s1 > s2) map[id].wins++; else if (s1 < s2) map[id].losses++; else map[id].draws++;
+      });
+      m.team2.forEach(id => {
+        if (!map[id]) return;
+        map[id].pf += s2; map[id].pa += s1;
+        if (s2 > s1) map[id].wins++; else if (s2 < s1) map[id].losses++; else map[id].draws++;
+      });
+    });
+    Object.values(map).forEach(st => { st.diff = st.pf - st.pa; });
+    return Object.values(map).sort((a, b) => {
+      if (b.wins !== a.wins) return b.wins - a.wins;
+      if (b.diff !== a.diff) return b.diff - a.diff;
+      if (a.ageOrder >= 1 && b.ageOrder >= 1 && a.ageOrder !== b.ageOrder) return a.ageOrder - b.ageOrder;
+      if (a.ageOrder >= 1 && !b.ageOrder) return -1;
+      if (!a.ageOrder && b.ageOrder >= 1) return 1;
+      return 0;
+    });
+  }
+
+  function getTieGroups(stats) {
+    const m = {};
+    stats.forEach(st => {
+      const k = `${st.wins}_${st.diff}`;
+      if (!m[k]) m[k] = [];
+      m[k].push(st);
+    });
+    return Object.values(m).filter(arr => arr.length >= 2);
+  }
+
+  function renderGroupRank(forceShowAge = false) {
+    const t = getActiveTournament();
+    const g = getActiveGroup();
+    if (!t || !g) return;
+    document.getElementById('rankGroupTitle').textContent = `${g.name} 최종 순위`;
+
+    const stats = calcGroupStats(g);
+    const tieGroups = getTieGroups(stats);
+    const hasTies = tieGroups.length > 0;
+    const missingAge = tieGroups.some(grp => grp.some(st => st.ageOrder < 1));
+    const keyNow = `${t.id}_${g.id}`;
+    const showAgeCard = hasTies && (forceShowAge || (missingAge && skipAgePromptKey !== keyNow));
+
+    document.getElementById('editAgeOrderBtn').classList.toggle('hidden', !hasTies);
+    document.getElementById('ageTieCard').classList.toggle('hidden', !showAgeCard);
+    document.getElementById('rankPodiumWrap').classList.toggle('hidden', showAgeCard);
+    document.getElementById('rankTableCard').classList.toggle('hidden', showAgeCard);
+
+    if (showAgeCard) {
+      document.getElementById('ageTieInputs').innerHTML = tieGroups.map((grp, gi) => `
+        <div style="font-size:11px; font-weight:800; color:#b45309;">동률 그룹 ${gi + 1} (${grp[0].wins}승 · 득실 ${grp[0].diff >= 0 ? '+' : ''}${grp[0].diff}) — 1부터 입력</div>
+        ${grp.map(st => `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#fff; border:1px solid #fde68a; border-radius:10px; padding:8px 10px;">
+            <div>
+              <div style="font-size:14px; font-weight:800; color:#0f172a;">${escapeHtml(st.name)}</div>
+              <div style="font-size:11px; color:#b45309; font-weight:700;">${st.wins}승 · 득실 ${st.diff >= 0 ? '+' : ''}${st.diff}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <span style="font-size:12px; font-weight:800; color:#92400e;">나이순</span>
+              <input type="text" inputmode="numeric" maxlength="2" data-tie-group="${gi}" data-player-id="${escapeHtml(st.id)}" value="${st.ageOrder >= 1 ? st.ageOrder : ''}" placeholder="1,2.." class="input age-order-input" style="width:62px; text-align:center; padding:6px 4px; font-size:14px; font-weight:800;" />
+            </div>
+          </div>
+        `).join('')}
+      `).join('');
+    } else {
+      const p1 = stats[0], p2 = stats[1], p3 = stats[2];
+      document.getElementById('rankPodiumWrap').innerHTML = `
+        <div class="podium-card">
+          <div class="podium-title">${escapeHtml(t.title)} · ${escapeHtml(g.name)}</div>
+          <div class="podium-grid">
+            <div class="podium-slot">
+              <div class="podium-name">${p2 ? escapeHtml(p2.name) : '-'}</div>
+              <div class="podium-stat">${p2 ? `${p2.wins}승 (${p2.diff >= 0 ? '+' : ''}${p2.diff})` : ''}</div>
+              <div class="podium-bar podium-2">2</div>
+            </div>
+            <div class="podium-slot">
+              <div class="podium-name">${p1 ? escapeHtml(p1.name) : '-'}</div>
+              <div class="podium-stat">${p1 ? `${p1.wins}승 (${p1.diff >= 0 ? '+' : ''}${p1.diff})` : ''}</div>
+              <div class="podium-bar podium-1">1</div>
+            </div>
+            <div class="podium-slot">
+              <div class="podium-name">${p3 ? escapeHtml(p3.name) : '-'}</div>
+              <div class="podium-stat">${p3 ? `${p3.wins}승 (${p3.diff >= 0 ? '+' : ''}${p3.diff})` : ''}</div>
+              <div class="podium-bar podium-3">3</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('rankTableBody').innerHTML = stats.map((st, idx) => {
+        const rank = idx + 1;
+        const cls = rank === 1 ? 'rb-1' : rank === 2 ? 'rb-2' : rank === 3 ? 'rb-3' : 'rb-other';
+        return `
+          <tr>
+            <td><span class="rank-badge ${cls}">${rank}</span></td>
+            <td class="name-cell">${escapeHtml(st.name)}</td>
+            <td style="color:var(--clay); font-weight:900;">${st.wins}</td>
+            <td>${st.losses}</td>
+            <td>${st.draws}</td>
+            <td>${st.diff >= 0 ? '+' : ''}${st.diff}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    const actions = document.getElementById('rankBottomActions');
+    if (g.status === 'completed') {
+      actions.innerHTML = `
+        <button type="button" class="btn btn-clay btn-full" onclick="promptAdminUnlockGroup()">🔒 경기 기록 수정하기 (관리자)</button>
+        <button type="button" class="btn btn-navy btn-full" onclick="showScreen('screenGroups'); renderGroupsScreen();">조별 목록으로 가기</button>
+      `;
+    } else {
+      actions.innerHTML = `
+        <button type="button" class="btn btn-soft btn-full" onclick="showScreen('screenGroupMatches'); renderGroupMatches();">대진표로 돌아가기</button>
+      `;
+    }
+  }
+
+  function reopenAgeOrderPrompt() {
+    skipAgePromptKey = '';
+    renderGroupRank(true);
+  }
+  function skipAgeOrderOnce() {
+    const t = getActiveTournament(), g = getActiveGroup();
+    if (t && g) skipAgePromptKey = `${t.id}_${g.id}`;
+    renderGroupRank(false);
+  }
+
+  async function applyAgeOrders() {
+    const t = getActiveTournament(), g = getActiveGroup();
+    if (!t || !g) return;
+    const inputs = document.querySelectorAll('#ageTieInputs input[data-player-id]');
+    const updates = {};
+    const seen = {};
+    for (const inp of inputs) {
+      const pid = inp.getAttribute('data-player-id');
+      const gkey = inp.getAttribute('data-tie-group');
+      const n = parseInt(String(inp.value || '').replace(/[^0-9]/g, ''), 10);
+      if (!Number.isFinite(n) || n < 1 || n > 99) {
+        showToast('연장자 순서 숫자(1, 2, 3…)를 입력해 주세요.');
+        inp.focus();
+        return;
+      }
+      if (!seen[gkey]) seen[gkey] = new Set();
+      if (seen[gkey].has(n)) {
+        showToast('같은 동률 그룹 안에 중복된 숫자가 있습니다.');
+        inp.focus();
+        return;
+      }
+      seen[gkey].add(n);
+      updates[pid] = n;
+    }
+    (g.players || []).forEach(p => {
+      if (Object.prototype.hasOwnProperty.call(updates, p.id)) p.ageOrder = updates[p.id];
+    });
+    skipAgePromptKey = '';
+    saveLocal();
+
+    if (serverMode === 'live') {
+      try {
+        const res = await apiCall({
+          action: 'set_group_age_order',
+          tournamentId: t.id,
+          groupId: g.id,
+          ageOrders: updates
+        });
+        if (res.tournaments) tournaments = res.tournaments;
+        lastUpdated = res.last_updated || lastUpdated;
+        saveLocal();
+      } catch (e) {
+        showToast(e.message || '나이순 저장 동기화에 실패했습니다.');
+        return;
+      }
+    }
+    showToast('나이순 순위가 영구 저장되었습니다!');
+    renderGroupRank(false);
+  }
+
+  function copyGroupRankText() {
+    const t = getActiveTournament(), g = getActiveGroup();
+    if (!t || !g) return;
+    const stats = calcGroupStats(g);
+    const lines = [
+      `[${t.title} - ${g.name} 최종 순위]`,
+      ...stats.map((st, i) => `${i + 1}위 ${st.name} (${st.wins}승 ${st.losses}패, 득실 ${st.diff >= 0 ? '+' : ''}${st.diff})`)
+    ];
+    const txt = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast('카톡 공유용 순위가 복사되었습니다!')).catch(() => showCopyModal(txt));
+    } else {
+      showCopyModal(txt);
+    }
+  }
+
+  function showCopyModal(txt) {
+    openModal(`
+      <h3 class="modal-title">순위 복사</h3>
+      <textarea class="textarea" style="min-height:140px;" readonly>${escapeHtml(txt)}</textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-navy btn-sm" onclick="closeModal()">닫기</button>
+      </div>
+    `);
+  }
+
+  /* ---- ADMIN PIN MODALS ---- */
+  function promptAdminUnlockGroup() {
+    openModal(`
+      <h3 class="modal-title">관리자 비밀번호 확인</h3>
+      <p class="muted">종료된 조의 경기 기록을 수정하려면 관리자 비밀번호를 입력해 주세요.</p>
+      <input id="pinInputField" class="input" type="password" inputmode="numeric" placeholder="비밀번호 입력" />
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">취소</button>
+        <button type="button" class="btn btn-clay btn-sm" onclick="confirmUnlockGroupPin()">확인</button>
+      </div>
+    `);
+  }
+
+  async function confirmUnlockGroupPin() {
+    const pin = String(document.getElementById('pinInputField').value || '').trim();
+    if (!pin) { showToast('비밀번호를 입력해 주세요.'); return; }
+    if (serverMode === 'live') {
+      try {
+        await apiCall({ action: 'verify_pin', pin });
+      } catch (e) {
+        showToast('비밀번호가 일치하지 않습니다.');
+        return;
+      }
+    } else if (pin !== '4321') {
+      showToast('비밀번호가 일치하지 않습니다.');
+      return;
+    }
+    cachedAdminPin = pin;
+    unlockedGroups.add(activeGroupId);
+    closeModal();
+    showToast('관리자 수정 모드로 열렸습니다.');
+    showScreen('screenGroupMatches');
+    renderGroupMatches();
+  }
+
+  function promptDeleteTournament(tid) {
+    const t = tournaments.find(x => x && x.id === tid);
+    if (!t) return;
+    openModal(`
+      <h3 class="modal-title">월례대회 삭제 (관리자)</h3>
+      <p class="muted"><b>${escapeHtml(t.title)}</b> 기록 전체를 삭제합니다. 관리자 비밀번호를 입력해 주세요.</p>
+      <input id="delPinInput" class="input" type="password" inputmode="numeric" placeholder="비밀번호 입력" />
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">취소</button>
+        <button type="button" class="btn btn-danger-outline btn-sm" style="background:#dc2626; color:#fff; border-color:#dc2626;" onclick="confirmDeleteTournament('${escapeHtml(tid)}')">삭제</button>
+      </div>
+    `);
+  }
+
+  async function confirmDeleteTournament(tid) {
+    const pin = String(document.getElementById('delPinInput').value || '').trim();
+    if (!pin) { showToast('비밀번호를 입력해 주세요.'); return; }
+    if (serverMode === 'live') {
+      try {
+        const res = await apiCall({ action: 'delete_tournament', tournamentId: tid, pin });
+        tournaments = res.tournaments || [];
+        lastUpdated = res.last_updated || lastUpdated;
+        saveLocal();
+      } catch (e) {
+        showToast(e.message || '비밀번호가 일치하지 않습니다.');
+        return;
+      }
+    } else {
+      if (pin !== '4321') { showToast('비밀번호가 일치하지 않습니다.'); return; }
+      tournaments = tournaments.filter(t => t && t.id !== tid);
+      saveLocal();
+    }
+    closeModal();
+    showToast('월례대회 기록이 삭제되었습니다.');
+    renderHome();
+  }
+
+  // Boot
+  loadFromServer(false);
+</script>
+</body>
+</html>
