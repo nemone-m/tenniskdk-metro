@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0f2347" />
-  <title>테니스 클럽 월례대회 KDK</title>
+  <title>LG메트로2 테니스클럽 월례대회</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f2347'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23d8f13d'/%3E%3Cpath d='M16 21c9 3 13 10 13 11s-4 9-13 11' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M48 21c-9 3-13 10-13 11s4 9 13 11' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -70,7 +70,7 @@
     }
     .brand-text { min-width: 0; }
     .brand-title {
-      font-size: clamp(16px, 4.5vw, 19px);
+      font-size: clamp(14.5px, 4.1vw, 18px);
       font-weight: 800;
       letter-spacing: -0.02em;
       white-space: nowrap;
@@ -457,6 +457,96 @@
       line-height: 1.5;
     }
 
+    /* Awards Celebration Screen */
+    .new-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      background: #fbbf24;
+      color: #451a03;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .btn-award {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+      border: 1px solid #fbbf24;
+    }
+    .award-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #0f2347 0%, #1d3c74 60%, #2a4d8f 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 16px 20px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(15, 35, 71, 0.22);
+      border: 1.5px solid #fbbf24;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 14px;
+      border-radius: 2px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .award-group-card {
+      background: #fff;
+      border: 1.5px solid #fde68a;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.08);
+    }
+    .award-group-head {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #92400e;
+      border-bottom: 1px solid #fde68a;
+      text-align: center;
+    }
+    .award-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 9px 10px;
+    }
+    .award-row + .award-row { border-top: 1px dashed #e2e8f0; }
+    .award-player {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .award-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .award-stat {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     /* Modal & Toast */
     .modal-backdrop {
       position: fixed;
@@ -512,7 +602,7 @@
         </svg>
       </div>
       <div class="brand-text">
-        <div class="brand-title" id="hdrTitle">테니스 클럽 월례대회</div>
+        <div class="brand-title" id="hdrTitle">LG메트로2 테니스클럽 월례대회</div>
         <div class="brand-sub" id="hdrSub">랭킹순 조편성 · KDK 경기 진행 &amp; 결과</div>
       </div>
     </div>
@@ -524,11 +614,11 @@
   <!-- SCREEN 1: 월례대회 목록 -->
   <section id="screenHome" style="display:flex; flex-direction:column; gap:14px;">
     <div class="card" style="padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; background:linear-gradient(135deg, #0f2347 0%, #1d3c74 100%); color:#fff; border:none;">
-      <div>
-        <div style="font-size:15px; font-weight:800;">새 월례대회 만들기</div>
-        <div style="font-size:12px; color:rgba(255,255,255,0.75); margin-top:2px;">랭킹 명단만 붙여넣으면 조편성까지 자동 완료!</div>
+      <div style="min-width:0;">
+        <div style="font-size:15.5px; font-weight:800; display:flex; align-items:center;">월례대회 경기 만들기<span class="new-pill">NEW</span></div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.75); margin-top:3px;">랭킹 명단만 붙여넣으면 조편성까지 자동 완료!</div>
       </div>
-      <button type="button" class="btn btn-clay btn-sm" style="padding:10px 14px; font-size:13px;" onclick="openCreateTournamentModal()">+ 생성</button>
+      <button type="button" class="btn btn-clay btn-sm" style="padding:10px 14px; font-size:13px; flex-shrink:0;" onclick="openCreateTournamentModal()">+ 생성</button>
     </div>
 
     <div class="sync-bar">
@@ -548,7 +638,7 @@
     </div>
 
     <div class="club-footer">
-      테니스 클럽 월례대회 KDK 운영 프로그램<br/>
+      LG메트로2 테니스클럽 월례대회 KDK 운영 프로그램<br/>
       5명 기준 자동 조편성(4·5·6명) · 실시간 결과 공유
     </div>
   </section>
@@ -608,7 +698,19 @@
       <div id="grpScreenMeta" style="font-size:12.5px; font-weight:700; color:var(--clay-dark); margin-top:3px;">조별 KDK 진행 현황</div>
     </div>
 
+    <div id="grpAwardsBannerWrap" class="hidden"></div>
     <div id="groupCardsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+  </section>
+
+  <!-- SCREEN 6: 조별 입상자 시상명단 -->
+  <section id="screenAwards" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+    <div id="awardsHeroBox"></div>
+    <div id="awardsGridBox" class="awards-grid"></div>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="btn btn-award btn-full" onclick="copyAwardsListText()">카톡 시상명단 복사</button>
+      <button type="button" class="btn btn-navy btn-full" onclick="showScreen('screenGroups'); renderGroupsScreen();">조별 목록으로 가기</button>
+      <button type="button" class="btn btn-soft btn-full" onclick="goHome()">처음으로 가기</button>
+    </div>
   </section>
 
   <!-- SCREEN 4: 조별 KDK 대진표 & 점수 입력 -->
@@ -890,7 +992,7 @@
   }
 
   function showScreen(id) {
-    ['screenHome', 'screenSetupMembers', 'screenSetupGroups', 'screenGroups', 'screenGroupMatches', 'screenGroupRank'].forEach(s => {
+    ['screenHome', 'screenSetupMembers', 'screenSetupGroups', 'screenGroups', 'screenGroupMatches', 'screenGroupRank', 'screenAwards'].forEach(s => {
       document.getElementById(s).classList.toggle('hidden', s !== id);
     });
     currentScreen = id;
@@ -901,7 +1003,7 @@
     const iconRefresh = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
     const iconList = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>';
     if (id === 'screenHome') {
-      hdrTitle.textContent = '테니스 클럽 월례대회';
+      hdrTitle.textContent = 'LG메트로2 테니스클럽 월례대회';
       hdrSub.textContent = '랭킹순 조편성 · KDK 경기 진행 & 결과';
       rightBtn.innerHTML = iconRefresh + '<span>새로고침</span>';
     } else if (id === 'screenSetupMembers' || id === 'screenSetupGroups') {
@@ -923,6 +1025,11 @@
       hdrTitle.textContent = g ? `${g.name} 최종 순위` : '순위 결과';
       hdrSub.textContent = '승 > 득실차 > 나이순';
       rightBtn.innerHTML = iconList + '<span>조별목록</span>';
+    } else if (id === 'screenAwards') {
+      const t = getActiveTournament();
+      hdrTitle.textContent = t ? `${t.title}` : '시상명단';
+      hdrSub.textContent = '조별 입상자 축하 명단';
+      rightBtn.innerHTML = iconHome + '<span>처음으로</span>';
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -990,6 +1097,7 @@
       const iconGear = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
       const iconTrash = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
 
+      const allDone = groups.length > 0 && doneNums.length === groups.length;
       return `
         <div class="item-card" style="gap:8px; padding:12px 13px;">
           <div class="item-card-top" onclick="openTournament('${escapeHtml(t.id)}')" style="cursor:pointer;">
@@ -1007,6 +1115,7 @@
               <button type="button" class="btn btn-danger-outline btn-sm" style="padding:7px 8px; width:34px; height:32px;" onclick="promptDeleteTournament('${escapeHtml(t.id)}')" aria-label="삭제" title="삭제">${iconTrash}</button>
             </div>
           </div>
+          ${allDone ? `<button type="button" class="btn btn-award btn-sm btn-full" style="padding:9px 12px; font-size:13px;" onclick="openAwardsScreen('${escapeHtml(t.id)}')">🏆 시상명단 보기 (전 조 입상자)</button>` : ''}
         </div>
       `;
     }).join('');
@@ -1232,6 +1341,16 @@
     const totalPlayers = (t.groups || []).reduce((acc, g) => acc + ((g.players && g.players.length) || 0), 0);
     document.getElementById('grpScreenTitle').textContent = t.title;
     document.getElementById('grpScreenMeta').textContent = `${t.date || ''} · ${t.groups.length}개 조 · 총 ${totalPlayers}명`;
+
+    const allDone = (t.groups || []).length > 0 && t.groups.every(g => g.status === 'completed');
+    const awardsBanner = document.getElementById('grpAwardsBannerWrap');
+    if (allDone) {
+      awardsBanner.classList.remove('hidden');
+      awardsBanner.innerHTML = `<button type="button" class="btn btn-award btn-full" style="font-size:14.5px; padding:12px 16px;" onclick="openAwardsScreen('${escapeHtml(t.id)}')">🏆 시상명단 보기 (${escapeHtml(t.title)} 입상자)</button>`;
+    } else {
+      awardsBanner.classList.add('hidden');
+      awardsBanner.innerHTML = '';
+    }
 
     const el = document.getElementById('groupCardsList');
     el.innerHTML = (t.groups || []).map(g => {
@@ -1622,6 +1741,90 @@
     }
     showToast('나이순 순위가 영구 저장되었습니다!');
     renderGroupRank(false);
+  }
+
+  function openAwardsScreen(tid) {
+    activeTournamentId = tid;
+    const t = getActiveTournament();
+    if (!t) { goHome(); return; }
+    showScreen('screenAwards');
+
+    const confettiColors = ['#fbbf24', '#f87171', '#34d399', '#60a5fa', '#fb923c', '#facc15', '#c084fc'];
+    const pieces = [
+      { l: '6%', t: '14%', r: '22deg', c: confettiColors[0] },
+      { l: '14%', t: '68%', r: '-30deg', c: confettiColors[1] },
+      { l: '22%', t: '24%', r: '45deg', c: confettiColors[2] },
+      { l: '80%', t: '18%', r: '-25deg', c: confettiColors[3] },
+      { l: '88%', t: '66%', r: '35deg', c: confettiColors[4] },
+      { l: '92%', t: '28%', r: '-40deg', c: confettiColors[5] },
+      { l: '32%', t: '82%', r: '18deg', c: confettiColors[6] },
+      { l: '70%', t: '80%', r: '-18deg', c: confettiColors[0] }
+    ].map(p => `<span class="confetti-piece" style="left:${p.l}; top:${p.t}; transform:rotate(${p.r}); background:${p.c};"></span>`).join('');
+
+    document.getElementById('awardsHeroBox').innerHTML = `
+      <div class="award-hero">
+        ${pieces}
+        <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M18 12h28v16c0 9-6.3 16-14 16s-14-7-14-16V12z" fill="#fbbf24" stroke="#fef3c7" stroke-width="2.5"/>
+            <path d="M18 18H10c0 9 4 14 10 14M46 18h8c0 9-4 14-10 14" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="28" y="44" width="8" height="8" rx="1" fill="#fbbf24"/>
+            <rect x="20" y="51" width="24" height="6" rx="3" fill="#f59e0b"/>
+          </svg>
+          <div style="font-size:11.5px; font-weight:800; letter-spacing:0.08em; color:#fde68a;">CONGRATULATIONS</div>
+          <div style="font-size:clamp(16px, 4.6vw, 20px); font-weight:900; line-height:1.3;">${escapeHtml(t.title)} 조별 입상자 명단</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.82); margin-top:2px;">입상하신 모든 회원님 진심으로 축하드립니다! 🎉</div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('awardsGridBox').innerHTML = (t.groups || []).map(g => {
+      const stats = calcGroupStats(g);
+      const p1 = stats[0];
+      const p2 = stats[1];
+      return `
+        <div class="award-group-card">
+          <div class="award-group-head">${escapeHtml(g.name)}</div>
+          <div class="award-row">
+            <div class="award-player">
+              <span class="rank-badge rb-1" style="width:22px; height:22px; font-size:11px;">1</span>
+              <span class="award-name">${p1 ? escapeHtml(p1.name) : '-'}</span>
+            </div>
+            <span class="award-stat">${p1 ? `${p1.wins}승 (${p1.diff >= 0 ? '+' : ''}${p1.diff})` : ''}</span>
+          </div>
+          <div class="award-row">
+            <div class="award-player">
+              <span class="rank-badge rb-2" style="width:22px; height:22px; font-size:11px;">2</span>
+              <span class="award-name">${p2 ? escapeHtml(p2.name) : '-'}</span>
+            </div>
+            <span class="award-stat">${p2 ? `${p2.wins}승 (${p2.diff >= 0 ? '+' : ''}${p2.diff})` : ''}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function copyAwardsListText() {
+    const t = getActiveTournament();
+    if (!t) return;
+    const lines = [
+      `🏆 ${t.title} 조별 입상자 명단`,
+      `입상하신 모든 회원님 축하드립니다! 🎉`,
+      ''
+    ];
+    (t.groups || []).forEach(g => {
+      const stats = calcGroupStats(g);
+      const p1 = stats[0], p2 = stats[1];
+      lines.push(`[${g.name}]`);
+      if (p1) lines.push(`🥇 1위 ${p1.name} (${p1.wins}승, 득실 ${p1.diff >= 0 ? '+' : ''}${p1.diff})`);
+      if (p2) lines.push(`🥈 2위 ${p2.name} (${p2.wins}승, 득실 ${p2.diff >= 0 ? '+' : ''}${p2.diff})`);
+    });
+    const txt = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast('카톡 공유용 시상명단이 복사되었습니다!')).catch(() => showCopyModal(txt));
+    } else {
+      showCopyModal(txt);
+    }
   }
 
   function copyGroupRankText() {
