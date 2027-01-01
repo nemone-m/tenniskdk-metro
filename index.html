@@ -2076,7 +2076,7 @@
     const actions = document.getElementById('rankBottomActions');
     if (g.status === 'completed') {
       actions.innerHTML = `
-        <button type="button" class="btn btn-soft btn-full" style="border:1.5px solid #cbd5e1; color:var(--navy);" onclick="openGroupMatchesView('${escapeHtml(g.id)}', 'matrix')">📊 경기 기록 · KDK 현황표 보기</button>
+        <button type="button" class="btn btn-full" style="background:linear-gradient(135deg,#0f766e 0%,#0d9488 100%); color:#fff; box-shadow:0 6px 16px rgba(15,118,110,0.24);" onclick="openGroupMatchesView('${escapeHtml(g.id)}', 'matrix')">📊 ${escapeHtml(g.name)} 경기 기록 · KDK 현황표 보기</button>
         <button type="button" class="btn btn-clay btn-full" onclick="promptAdminUnlockGroup()">🔒 경기 기록 수정하기 (관리자)</button>
         <button type="button" class="btn btn-navy btn-full" onclick="showScreen('screenGroups'); renderGroupsScreen();">조별 목록으로 가기</button>
       `;
