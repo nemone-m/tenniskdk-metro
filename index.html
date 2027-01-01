@@ -1234,9 +1234,16 @@
     el.innerHTML = (t.groups || []).map(g => {
       const totalM = (g.matches || []).length;
       const doneM = (g.matches || []).filter(m => m.score1 !== '' && m.score2 !== '').length;
+      const remM = Math.max(0, totalM - doneM);
       let badge = `<span class="badge badge-ready">시작 전</span>`;
-      if (g.status === 'completed') badge = `<span class="badge badge-done">경기완료</span>`;
-      else if (g.status === 'in_progress' || doneM > 0) badge = `<span class="badge badge-playing">경기 진행중</span>`;
+      let progressHtml = `<span style="color:#0f2347; font-weight:800;">총 ${totalM}경기</span> <span style="color:#cbd5e1; margin:0 2px;">/</span> <span style="color:#64748b; font-weight:700;">${totalM}경기 남음</span>`;
+      if (g.status === 'completed') {
+        badge = `<span class="badge badge-done">경기완료</span>`;
+        progressHtml = `<span style="color:#dc2626; font-weight:800;">총 ${totalM}경기 완료</span>`;
+      } else if (g.status === 'in_progress' || doneM > 0) {
+        badge = `<span class="badge badge-playing">경기 진행중</span>`;
+        progressHtml = `<span style="color:#0f2347; font-weight:800;">총 ${totalM}경기</span> <span style="color:#cbd5e1; margin:0 2px;">/</span> <span style="color:#16a34a; font-weight:800;">${doneM}경기 완료</span> <span style="color:#cbd5e1; margin:0 2px;">/</span> <span style="color:#d95f2b; font-weight:800;">${remM}경기 남음</span>`;
+      }
 
       const namesPreview = (g.players || []).map(p => p.name).join(' · ');
       return `
@@ -1249,7 +1256,7 @@
             ${badge}
           </div>
           <div class="item-card-bottom">
-            <span class="muted" style="font-size:12px;">진행 <b>${doneM}</b> / ${totalM} 경기</span>
+            <span style="font-size:12px; line-height:1.35;">${progressHtml}</span>
             <div class="btn-row">
               <button type="button" class="btn btn-navy btn-sm" onclick="event.stopPropagation(); openGroup('${escapeHtml(g.id)}')">열람</button>
               ${g.status === 'completed' ? `<button type="button" class="btn btn-clay btn-sm" onclick="event.stopPropagation(); openGroupRank('${escapeHtml(g.id)}')">순위</button>` : ''}
