@@ -86,9 +86,9 @@
       text-overflow: ellipsis;
     }
     .hdr-btn {
-      border: 1.5px solid rgba(255,255,255,0.45);
-      background: rgba(255,255,255,0.18);
-      color: #fff;
+      border: 1px solid #ffffff;
+      background: rgba(255,255,255,0.95);
+      color: var(--navy);
       border-radius: 10px;
       padding: 7px 11px;
       font-size: 12px;
@@ -99,7 +99,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.14);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
     }
     .hdr-btn:active { transform: scale(0.97); }
     .hdr-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
@@ -613,10 +613,10 @@
 
   <!-- SCREEN 4: 조별 KDK 대진표 & 점수 입력 -->
   <section id="screenGroupMatches" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
-    <div class="card" style="padding:13px 15px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+    <div class="card" style="padding:13px 15px; display:flex; align-items:center; justify-content:space-between; gap:8px; background:linear-gradient(135deg, #fff5ef 0%, #ffece2 100%); border:1.5px solid #f5c2a8; border-left:5px solid var(--clay); box-shadow:0 4px 14px rgba(217,95,43,0.1);">
       <div style="min-width:0;">
-        <div id="matchGroupTitle" style="font-size:17px; font-weight:800; color:var(--navy);">1조</div>
-        <div id="matchGroupMeta" class="item-meta">5명 · 총 5게임 (1인 4게임)</div>
+        <div id="matchGroupTitle" style="font-size:17px; font-weight:900; color:var(--navy);">1조</div>
+        <div id="matchGroupMeta" style="font-size:12px; font-weight:700; color:var(--clay-dark); margin-top:2px;">5명 · 총 5게임 (1인 4게임)</div>
       </div>
       <span id="matchGroupBadge" class="badge badge-playing">경기 진행중</span>
     </div>
@@ -628,10 +628,10 @@
 
   <!-- SCREEN 5: 조별 최종 순위 -->
   <section id="screenGroupRank" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
-    <div class="card" style="padding:13px 15px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+    <div class="card" style="padding:13px 15px; display:flex; align-items:center; justify-content:space-between; gap:8px; background:linear-gradient(135deg, #fff5ef 0%, #ffece2 100%); border:1.5px solid #f5c2a8; border-left:5px solid var(--clay); box-shadow:0 4px 14px rgba(217,95,43,0.1);">
       <div style="min-width:0;">
-        <div id="rankGroupTitle" style="font-size:17px; font-weight:800; color:var(--navy);">1조 최종 순위</div>
-        <div class="item-meta">승 &gt; 득실차 &gt; 나이순</div>
+        <div id="rankGroupTitle" style="font-size:17px; font-weight:900; color:var(--navy);">1조 최종 순위</div>
+        <div style="font-size:12px; font-weight:700; color:var(--clay-dark); margin-top:2px;">승 &gt; 득실차 &gt; 나이순</div>
       </div>
       <div style="display:flex; align-items:center; gap:5px; flex-wrap:nowrap; flex-shrink:0;">
         <button type="button" id="editAgeOrderBtn" class="btn-pill-slim hidden" onclick="reopenAgeOrderPrompt()">나이순 수정</button>
@@ -917,12 +917,12 @@
       const g = getActiveGroup();
       hdrTitle.textContent = g ? `${g.name} KDK 대진표` : '대진표';
       hdrSub.textContent = '점수 입력 시 자동 저장됩니다';
-      rightBtn.innerHTML = iconList + '<span>조별</span>';
+      rightBtn.innerHTML = iconList + '<span>조별목록</span>';
     } else if (id === 'screenGroupRank') {
       const g = getActiveGroup();
       hdrTitle.textContent = g ? `${g.name} 최종 순위` : '순위 결과';
       hdrSub.textContent = '승 > 득실차 > 나이순';
-      rightBtn.innerHTML = iconList + '<span>조별</span>';
+      rightBtn.innerHTML = iconList + '<span>조별목록</span>';
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
